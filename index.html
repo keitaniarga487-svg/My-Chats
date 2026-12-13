@@ -1,1246 +1,1355 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1769c2">
-<title>My Chats</title>
-
-<style>
-:root {
-  --blue: #1769c2;
-  --dark-blue: #10477f;
-  --light-blue: #eaf4ff;
-  --background: #f3f8ff;
-  --white: #ffffff;
-  --text: #203750;
-  --muted: #71849a;
-  --border: #d9e8f7;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--background);
-  color: var(--text);
-}
-
-header {
-  background: linear-gradient(135deg, #2989e8, #10477f);
-  color: white;
-  text-align: center;
-  padding: 25px 12px;
-}
-
-header h1 { margin: 0; font-size: 30px; }
-header p { margin-bottom: 0; }
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  padding: 12px 5px;
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  box-shadow: 0 2px 8px #d8e6f5;
-}
-
-button {
-  border: 0;
-  border-radius: 22px;
-  padding: 12px 17px;
-  background: var(--blue);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover { opacity: .85; }
-
-nav button {
-  background: var(--light-blue);
-  color: var(--dark-blue);
-  padding: 10px 12px;
-}
-
-nav button.active {
-  background: var(--blue);
-  color: white;
-}
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 18px;
-}
-
-.page { display: none; }
-.page.active { display: block; }
-
-h2 { color: var(--dark-blue); }
-
-.intro, .card, .panel {
-  background: white;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 3px 12px #dce8f5;
-  margin-bottom: 15px;
-}
-
-.intro { text-align: center; }
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.card {
-  text-align: center;
-  margin: 0;
-  padding: 15px;
-}
-
-@media (min-width: 650px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
-}
-
-.avatar {
-  width: 85px;
-  height: 85px;
-  margin: auto;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #58a9f4, #1769c2);
-  color: white;
-  font-size: 30px;
-  font-weight: bold;
-}
-
-.card h3 { color: var(--dark-blue); margin-bottom: 5px; }
-.card p { font-size: 13px; min-height: 35px; }
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 15px;
-  background: white;
-  color: var(--text);
-}
-
-textarea { min-height: 85px; resize: vertical; }
-
-.message {
-  background: var(--light-blue);
-  padding: 12px;
-  border-radius: 13px;
-  margin: 9px 0;
-}
-
-.message.me {
-  background: #d6eaff;
-  text-align: right;
-}
-
-.small { font-size: 12px; color: var(--muted); }
-
-.notice {
-  background: #eaf4ff;
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: var(--muted);
-}
-
-.avatar-photo {
-  width: 110px;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
-  margin: 10px auto;
-  border: 3px solid var(--light-blue);
-}
-.profile-form { max-width: 520px; margin: auto; }
-.member-card { display: flex; gap: 12px; align-items: flex-start; }
-.member-card .avatar-photo { width: 68px; height: 68px; margin: 0; flex: 0 0 68px; }
-.hidden { display: none !important; }
-</style>
-</head>
-
-<body>
-  <header>
-  <h1>💙 My Chats</h1>
-  <p>Connecte-toi, partage et fais de nouvelles rencontres.</p>
-</header>
-
-<nav>
-  <button class="active" onclick="showPage('home',this)">Accueil</button>
-  <button onclick="showPage('community',this)">Communauté</button>
-  <button onclick="showPage('characters',this)">Personnages IA</button>
-  <button onclick="showPage('relations',this)">Relations</button>
-  <button onclick="showPage('profile',this)">Mon profil</button>
-</nav>
-
-<main>
-
-<section id="home" class="page active">
-  <div class="intro">
-    <h2>Bienvenue sur My Chats 💙</h2>
-    <p>Un espace pour discuter, partager et découvrir de nouvelles histoires.</p>
-  </div>
-
-
-<div class="panel">
-  <h3>Créer mon compte 💙</h3>
-
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button type="button" onclick="showAuth('email')">
-      Par e-mail
-    </button>
-    <button type="button" onclick="showAuth('phone')">
-      Par téléphone
-    </button>
-  </div>
-
-  <!-- INSCRIPTION PAR EMAIL -->
-  <div id="emailAuth">
-    <h4>Compte par e-mail</h4>
-
-    <input id="authUsername" type="text"
-      placeholder="Nom d'utilisateur">
-
-    <input id="authEmail" type="email"
-      placeholder="Adresse e-mail">
-
-    <input id="authPassword" type="password"
-      placeholder="Mot de passe (8 caractères minimum)">
-
-    <input id="authBirthDate" type="date">
-
-    <input id="authCountry" type="text"
-      placeholder="Pays">
-
-    <select id="authGender">
-      <option value="">Choisir ton genre</option>
-      <option value="Homme">Homme</option>
-      <option value="Femme">Femme</option>
-    </select>
-
-    <button onclick="registerUser()">Créer mon compte</button>
-    <button onclick="loginUser()">Se connecter</button>
-  </div>
-
-  <!-- INSCRIPTION PAR TELEPHONE -->
-  <div id="phoneAuth" class="hidden">
-    <h4>Compte par téléphone 📱</h4>
-
-    <input id="phoneUsername" type="text"
-      placeholder="Nom d'utilisateur">
-
-    <input id="phoneNumber" type="tel"
-      placeholder="+223XXXXXXXX">
-
-    <input id="phonePassword" type="password"
-      placeholder="Mot de passe (8 caractères minimum)">
-
-    <input id="phoneBirthDate" type="date">
-
-    <input id="phoneCountry" type="text"
-      placeholder="Pays">
-
-    <select id="phoneGender">
-      <option value="">Choisir ton genre</option>
-      <option value="Homme">Homme</option>
-      <option value="Femme">Femme</option>
-    </select>
-
-    <button onclick="registerPhone()">
-      Recevoir mon code SMS
-    </button>
-
-    <div id="phoneVerification" class="hidden">
-      <p>Entre le code de confirmation reçu par SMS :</p>
-
-      <input id="phoneOTP" type="text"
-        inputmode="numeric"
-        maxlength="6"
-        placeholder="Code à 6 chiffres">
-
-      <button onclick="verifyPhone()">
-        Confirmer mon numéro
-      </button>
-    </div>
-
-    <hr>
-
-    <h4>Déjà inscrit par téléphone ?</h4>
-
-    <input id="phoneLogin" type="tel"
-      placeholder="+223XXXXXXXX">
-
-    <input id="phoneLoginPassword" type="password"
-      placeholder="Ton mot de passe">
-
-    <button onclick="loginPhone()">
-      Se connecter
-    </button>
-  </div>
-
-  <p id="authMessage" class="small"></p>
-  <p id="loggedUser"></p>
-
-  <button id="logoutButton" class="hidden"
-    onclick="logoutUser()">
-    Se déconnecter
-  </button>
-  </div>
-  <div class="panel">
-    <h3>Bienvenue dans notre communauté</h3>
-    <p>Retrouve les autres membres et découvre les personnages IA.</p>
-  </div>
-</section>
-
-
-<section id="community" class="page">
-  <h2>Communauté 💬</h2>
-
-  <div class="panel">
-    <h3>Les membres de My Chats 💙</h3>
-    <p>Découvre les membres et fais de nouvelles rencontres.</p>
-
-    <div id="membersList">
-      Chargement des membres...
-    </div>
-  </div>
-
-<div class="panel hidden" id="privateChat">
-  <h3 id="chatTitle">Conversation privée</h3>
-
-  <div id="privateMessages">
-    Aucun message pour le moment.
-  </div>
-
-  <input
-    id="privateMessageInput"
-    placeholder="Écris ton message..."
-  >
-
-  <button onclick="envoyerMessage()">
-    Envoyer 💙
-  </button>
-</div>
-</section>
-  
-
-<section id="characters" class="page">
-  <h2>Nos personnages IA 💙</h2>
-  <p>Choisis ton personnage et découvre son histoire.</p>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="avatar">D</div>
-      <h3>Deboua</h3>
-      <p>Réservé, mystérieux, voix grave.</p>
-      <button onclick="openCharacter('Deboua')">Rencontrer</button>
-    </div>
-
-    <div class="card">
-      <div class="avatar">M</div>
-      <h3>Mohamed</h3>
-      <p>Intelligent, ambitieux et surprenant.</p>
-      <button onclick="openCharacter('Mohamed')">Rencontrer</button>
-    </div>
-
-    <div class="card">
-      <div class="avatar">D</div>
-      <h3>Demba</h3>
-      <p>Sociable, drôle et plein de secrets.</p>
-      <button onclick="openCharacter('Demba')">Rencontrer</button>
-    </div>
-
-    <div class="card">
-      <div class="avatar">A</div>
-      <h3>Awa</h3>
-      <p>Sensible, amoureuse et déterminée.</p>
-      <button onclick="openCharacter('Awa')">Rencontrer</button>
-    </div>
-
-    <div class="card">
-      <div class="avatar">B</div>
-      <h3>Bintou</h3>
-      <p>Indépendante et courageuse.</p>
-      <button onclick="openCharacter('Bintou')">Rencontrer</button>
-    </div>
-
-    <div class="card">
-      <div class="avatar">L</div>
-      <h3>Lama</h3>
-      <p>Douce, intelligente et mystérieuse.</p>
-      <button onclick="openCharacter('Lama')">Rencontrer</button>
-    </div>
-
-  </div>
-
-  <div class="panel hidden" id="characterChat">
-    <h2 id="characterName"></h2>
-    <div id="characterMessages"></div>
-    <input id="characterInput" placeholder="Écris ton message...">
-    <button onclick="sendCharacterMessage()">Envoyer</button>
-    <p class="small">Les réponses sont actuellement des démonstrations, en attendant la connexion de la véritable IA.</p>
-  </div>
-</section>
-
-<section id="relations" class="page">
-  <h2>Mes relations 💙</h2>
-
-  <div class="panel">
-    <h3>Relations avec les personnages</h3>
-    <p>Chaque histoire pourra évoluer selon les conversations et les décisions.</p>
-    <p>💙 Amitié</p>
-    <p>🤝 Rapprochement</p>
-    <p>💕 Relation amoureuse</p>
-  </div>
-
-  <div class="panel">
-    <h3>Relations avec les utilisateurs</h3>
-    <p>Tu pourras retrouver tes contacts et tes demandes de conversation.</p>
-  </div>
-</section>
-
-<section id="profile" class="page">
-  <h2>Mon profil 👤</h2>
-
-  <div class="panel profile-form">
-    <h3>Ma photo et mes informations</h3>
-    <img id="avatarPreview" class="avatar-photo"
-      src="https://placehold.co/220x220/eaf4ff/1769c2?text=My+Chats"
-      alt="Photo de profil">
-    <label for="avatarFile">Choisir une photo (5 Mo maximum)</label>
-    <input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp">
-    <input id="username" maxlength="30" placeholder="Ton pseudonyme">
-    <input id="profileCountry" maxlength="80" placeholder="Ton pays">
-    <select id="profileGender">
-      <option value="">Choisir ton genre</option>
-      <option value="Homme">Homme</option>
-      <option value="Femme">Femme</option>
-    </select>
-    <textarea id="bio" maxlength="300" placeholder="Présente-toi en quelques mots (300 caractères maximum)"></textarea>
-    <button type="button" onclick="saveProfile()">Enregistrer mon profil 💙</button>
-    <p id="profileMessage" class="small" aria-live="polite"></p>
-    <p id="profilePreview"></p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  My Chats © 2026
-  <p>Les personnages sont fictifs et générés par intelligence artificielle.</p>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_URL = "https://dncfwitqufzkagtkgxmd.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_mtUMCiYMqscB7_-HUrJw5g_pf63oxRN";
-
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-
-
-let selectedCharacter = "";
-
-const introductions = {
-  Deboua: "Salut... Moi c'est Deboua. Je ne parle pas beaucoup, mais j'aime les conversations sincères. Tu voulais me parler ?",
-  Mohamed: "Salut ! Moi c'est Mohamed. J'aime découvrir les gens et parler de projets. Et toi ?",
-  Demba: "Eh salut ! Moi c'est Demba. Toujours prêt pour une bonne conversation !",
-  Awa: "Coucou... Je suis Awa. J'ai beaucoup de choses dans le cœur, surtout concernant Deboua. Et toi, comment vas-tu ?",
-  Bintou: "Bonjour ! Moi c'est Bintou. J'aime la liberté, la sincérité et les personnes authentiques.",
-  Lama: "Bonsoir... Je suis Lama. J'aime les conversations profondes et les petits secrets."
-};
-
-function openCharacter(name) {
-  selectedCharacter = name;
-
-  document.getElementById('characterChat').classList.remove('hidden');
-
-  document.getElementById('characterName').textContent =
-    "Conversation avec " + name;
-
-  document.getElementById('characterMessages').innerHTML = "";
-
-  const message = document.createElement('div');
-  message.className = 'message';
-  message.textContent = introductions[name];
-
-  document.getElementById('characterMessages').appendChild(message);
-
-  document.getElementById('characterInput').value = "";
-
-  document.getElementById('characterChat').scrollIntoView({
-    behavior: 'smooth'
-  });
-}
-
-function sendCharacterMessage() {
-  const input = document.getElementById('characterInput');
-  const message = input.value.trim();
-
-  if (!message) return;
-
-  const area = document.getElementById('characterMessages');
-
-  const bubble = document.createElement('div');
-  bubble.className = 'message me';
-  bubble.textContent = message;
-  area.appendChild(bubble);
-
-  const reply = document.createElement('div');
-  reply.className = 'message';
-  reply.textContent =
-    "Merci pour ton message ! Ma véritable intelligence artificielle sera bientôt connectée pour te répondre personnellement.";
-
-  area.appendChild(reply);
-  input.value = "";
-}
-
-let currentAvatarUrl = null;
-
-async function chargerProfil() {
-  const { data: userData, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !userData.user) return;
-
-  const { data: profile, error } = await supabaseClient
-    .from('profiles')
-    .select('username, country, gender, bio, avatar_url')
-    .eq('id', userData.user.id)
-    .maybeSingle();
-
-  if (error) {
-    document.getElementById('profileMessage').textContent =
-      'Impossible de charger le profil : ' + error.message;
-    return;
-  }
-
-  if (profile) {
-    document.getElementById('username').value = profile.username || '';
-    document.getElementById('profileCountry').value = profile.country || '';
-    document.getElementById('profileGender').value = profile.gender || '';
-    document.getElementById('bio').value = profile.bio || '';
-    currentAvatarUrl = profile.avatar_url || null;
-    if (currentAvatarUrl) {
-      document.getElementById('avatarPreview').src = currentAvatarUrl;
-    }
-  }
-}
-
-document.getElementById('avatarFile').addEventListener('change', function () {
-  const file = this.files && this.files[0];
-  if (!file) return;
-
-  const allowed = ['image/jpeg', 'image/png', 'image/webp'];
-  if (!allowed.includes(file.type)) {
-    document.getElementById('profileMessage').textContent =
-      'Choisis une image JPG, PNG ou WEBP.';
-    this.value = '';
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    document.getElementById('profileMessage').textContent =
-      'La photo ne doit pas dépasser 5 Mo.';
-    this.value = '';
-    return;
-  }
-
-  document.getElementById('avatarPreview').src = URL.createObjectURL(file);
-});
-
-async function saveProfile() {
-  const message = document.getElementById('profileMessage');
-  const name = document.getElementById('username').value.trim();
-  const country = document.getElementById('profileCountry').value.trim();
-  const gender = document.getElementById('profileGender').value;
-  const bio = document.getElementById('bio').value.trim();
-  const fileInput = document.getElementById('avatarFile');
-
-  const { data: userData, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !userData.user) {
-    message.textContent = 'Connecte-toi pour modifier ton profil.';
-    return;
-  }
-
-  if (!name) {
-    message.textContent = 'Choisis d’abord un pseudonyme.';
-    return;
-  }
-
-  const userId = userData.user.id;
-  let avatarUrl = currentAvatarUrl;
-
-  if (fileInput.files && fileInput.files[0]) {
-    const file = fileInput.files[0];
-    const extension = file.name.split('.').pop().toLowerCase();
-    const safeExtension = ['jpg', 'jpeg', 'png', 'webp'].includes(extension)
-      ? extension : 'jpg';
-    const filePath = userId + '/avatar_' + Date.now() + '.' + safeExtension;
-
-    message.textContent = 'Envoi de la photo...';
-
-    const { error: uploadError } = await supabaseClient.storage
-      .from('avatars')
-      .upload(filePath, file, {
-        cacheControl: '3600',
-        upsert: false,
-        contentType: file.type
-      });
-
-    if (uploadError) {
-      message.textContent = 'Erreur photo : ' + uploadError.message;
-      return;
-    }
-
-    const { data: publicUrlData } = supabaseClient.storage
-      .from('avatars')
-      .getPublicUrl(filePath);
-
-    avatarUrl = publicUrlData.publicUrl;
-  }
-
-  message.textContent = 'Enregistrement du profil...';
-
-  const { error: updateError } = await supabaseClient
-    .from('profiles')
-    .update({
-      username: name,
-      country: country || null,
-      gender: gender || null,
-      bio: bio || null,
-      avatar_url: avatarUrl
-    })
-    .eq('id', userId);
-
-  if (updateError) {
-    message.textContent = 'Erreur d’enregistrement : ' + updateError.message;
-    return;
-  }
-
-  currentAvatarUrl = avatarUrl;
-  document.getElementById('profilePreview').textContent =
-    'Profil enregistré : ' + name;
-  message.textContent = 'Ton profil a été enregistré avec succès 💙';
-  fileInput.value = '';
-}
-
-
-
-function showAuth(type) {
-  document.getElementById('emailAuth').classList.toggle(
-    'hidden', type !== 'email'
-  );
-
-  document.getElementById('phoneAuth').classList.toggle(
-    'hidden', type !== 'phone'
-  );
-
-  document.getElementById('authMessage').textContent = "";
-}
-
-
-async function registerPhone() {
-  const username = document.getElementById('phoneUsername').value.trim();
-  const phone = document.getElementById('phoneNumber').value.trim();
-  const password = document.getElementById('phonePassword').value;
-  const birthDate = document.getElementById('phoneBirthDate').value;
-  const country = document.getElementById('phoneCountry').value.trim();
-  const gender = document.getElementById('phoneGender').value;
-  const msg = document.getElementById('authMessage');
-
-  if (!username || !phone || !password ||
-      !birthDate || !country || !gender) {
-    msg.textContent = "Remplis tous les champs.";
-    return;
-  }
-
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-    msg.textContent = "Entre ton numéro au format international, par exemple +223XXXXXXXX.";
-    return;
-  }
-
-  if (password.length < 8) {
-    msg.textContent = "Le mot de passe doit contenir au moins 8 caractères.";
-    return;
-  }
-
-  const parts = birthDate.split('-').map(Number);
-  const birth = new Date(parts[0], parts[1] - 1, parts[2]);
-  const today = new Date();
-
-  if (
-    birth.getFullYear() !== parts[0] ||
-    birth.getMonth() !== parts[1] - 1 ||
-    birth.getDate() !== parts[2] ||
-    birth > today
-  ) {
-    msg.textContent = "Date de naissance invalide.";
-    return;
-  }
-
-  let age = today.getFullYear() - parts[0];
-
-  if (
-    today.getMonth() < parts[1] - 1 ||
-    (today.getMonth() === parts[1] - 1 &&
-     today.getDate() < parts[2])
-  ) {
-    age--;
-  }
-
-  if (age < 18 || age > 120) {
-    msg.textContent = "My Chats est réservé aux personnes de 18 ans et plus.";
-    return;
-  }
-
-  msg.textContent = "Préparation de l'inscription...";
-
-  const { data, error } = await supabaseClient.auth.signUp({
-    phone: phone,
-    password: password,
-    options: {
-      channel: 'sms',
-      data: {
-        username: username,
-        birth_date: birthDate,
-        country: country,
-        gender: gender
-      }
-    }
-  });
-
-  if (error) {
-    msg.textContent = "Erreur : " + error.message;
-    return;
-  }
-
-  document.getElementById('phoneVerification')
-    .classList.remove('hidden');
-
-  msg.textContent =
-    "Demande envoyée. Entre le code SMS si tu l'as reçu.";
-}
-
-
-async function verifyPhone() {
-  const phone = document.getElementById('phoneNumber').value.trim();
-  const token = document.getElementById('phoneOTP').value.trim();
-  const msg = document.getElementById('authMessage');
-
-  if (!token) {
-    msg.textContent = "Entre le code reçu.";
-    return;
-  }
-
-  const { data, error } = await supabaseClient.auth.verifyOtp({
-    phone: phone,
-    token: token,
-    type: 'sms'
-  });
-
-  if (error) {
-    msg.textContent = "Erreur de confirmation : " + error.message;
-    return;
-  }
-
-  afficherUtilisateur(data.user);
-  msg.textContent = "Numéro confirmé ! Bienvenue sur My Chats.";
-}
-
-
-async function loginPhone() {
-  const phone = document.getElementById('phoneLogin').value.trim();
-  const password = document.getElementById('phoneLoginPassword').value;
-  const msg = document.getElementById('authMessage');
-
-  if (!phone || !password) {
-    msg.textContent = "Entre ton numéro et ton mot de passe.";
-    return;
-  }
-
-  const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
-      phone: phone,
-      password: password
-    });
-
-  if (error) {
-    msg.textContent = "Erreur : " + error.message;
-    return;
-  }
-
-  afficherUtilisateur(data.user);
-  msg.textContent = "Connexion réussie !";
-  }
-  
-async function registerUser() {
-  const username = document.getElementById('authUsername').value.trim();
-  const email = document.getElementById('authEmail').value.trim();
-  const password = document.getElementById('authPassword').value;
-  const birthDate = document.getElementById('authBirthDate').value;
-  const country = document.getElementById('authCountry').value.trim();
-  const gender = document.getElementById('authGender').value;
-  const msg = document.getElementById('authMessage');
-
-  if (!username || !email || !password ||
-      !birthDate || !country || !gender) {
-    msg.textContent = "Remplis tous les champs obligatoires.";
-    return;
-  }
-
-  if (password.length < 8) {
-    msg.textContent = "Le mot de passe doit contenir au moins 8 caractères.";
-    return;
-  }
-
-  const parts = birthDate.split('-').map(Number);
-  const today = new Date();
-
-  const birth = new Date(parts[0], parts[1] - 1, parts[2]);
-
-  if (
-    !birthDate ||
-    birth.getFullYear() !== parts[0] ||
-    birth.getMonth() !== parts[1] - 1 ||
-    birth.getDate() !== parts[2] ||
-    birth > today
-  ) {
-    msg.textContent = "Vérifie ta date de naissance.";
-    return;
-  }
-
-  let age = today.getFullYear() - parts[0];
-
-  if (
-    today.getMonth() < parts[1] - 1 ||
-    (today.getMonth() === parts[1] - 1 &&
-     today.getDate() < parts[2])
-  ) {
-    age--;
-  }
-
-  if (age < 18) {
-    msg.textContent = "My Chats est réservé aux personnes de 18 ans et plus.";
-    return;
-  }
-
-  if (age > 120) {
-    msg.textContent = "Vérifie ta date de naissance.";
-    return;
-  }
-
-  msg.textContent = "Création du compte en cours...";
-
-  
-const { data, error } = await supabaseClient.auth.signUp({
-  email,
-  password,
-  options: {
-    emailRedirectTo: "https://keitaniarga487-svg.github.io/Secret-Desire/",
-    data: {
-      username: username,
-      birth_date: birthDate,
-      country: country,
-      gender: gender
-    }
-  }
-});
-
-if (error) {
-  msg.textContent = "Erreur : " + error.message;
-  return;
-  }
-  
-
-    if (data.session) {
-    afficherUtilisateur(data.user);
-    msg.textContent = "Bienvenue sur My Chats !";
-  } else {
-    msg.textContent =
-      "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
-    }
-  }
-  
-
-  
-async function loginUser() {
-  const email = document.getElementById('authEmail').value.trim();
-  const password = document.getElementById('authPassword').value;
-  const msg = document.getElementById('authMessage');
-
-  if (!email || !password) {
-    msg.textContent = "Entre ton email et ton mot de passe.";
-    return;
-  }
-
-  msg.textContent = "Connexion...";
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    msg.textContent = "Erreur : " + error.message;
-    return;
-  }
-
-  afficherUtilisateur(data.user);
-  msg.textContent = "Connexion réussie !";
-}
-
-function afficherUtilisateur(user) {
-  const username = user.user_metadata?.username || user.email;
-
-  document.getElementById('loggedUser').textContent =
-    "Bienvenue sur My Chats, " + username;
-
-  document.getElementById('logoutButton').classList.remove('hidden');
-  chargerProfil();
-}
-
-async function logoutUser() {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    document.getElementById('authMessage').textContent = error.message;
-    return;
-  }
-
-  document.getElementById('loggedUser').textContent = "";
-  document.getElementById('logoutButton').classList.add('hidden');
-  document.getElementById('authMessage').textContent = "Tu es déconnecté.";
-  document.getElementById('profileMessage').textContent = "";
-  document.getElementById('username').value = "";
-  document.getElementById('profileCountry').value = "";
-  document.getElementById('profileGender').value = "";
-  document.getElementById('bio').value = "";
-  currentAvatarUrl = null;
-  document.getElementById('avatarPreview').src =
-    'https://placehold.co/220x220/eaf4ff/1769c2?text=My+Chats';
-}
-
-async function chargerMembres() {
-  const container = document.getElementById('membersList');
-
-  const { data: userData, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !userData.user) {
-    container.textContent = "Connecte-toi pour voir les membres.";
-    return;
-  }
-
-  container.textContent = "Chargement...";
-
-  const { data, error } = await supabaseClient
-    .from('public_profiles')
-    .select('id, username, country, gender, bio, age, avatar_url')
-    .neq('id', userData.user.id)
-    .order('username');
-
-  if (error) {
-    container.textContent =
-      "Erreur de chargement : " + error.message;
-    return;
-  }
-
-  container.innerHTML = "";
-
-  if (!data || data.length === 0) {
-    container.textContent = "Aucun autre membre pour le moment.";
-    return;
-  }
-
-  
-data.forEach(member => {
-    const card = document.createElement('div');
-    card.className = 'message member-card';
-
-    const avatar = document.createElement('img');
-    avatar.className = 'avatar-photo';
-    avatar.alt = 'Photo de ' + (member.username || 'membre');
-    avatar.src = member.avatar_url ||
-      'https://placehold.co/220x220/eaf4ff/1769c2?text=My+Chats';
-
-    const details = document.createElement('div');
-    details.style.flex = '1';
-
-    const name = document.createElement('h3');
-    name.textContent = member.username || 'Membre My Chats';
-
-    const info = document.createElement('p');
-    info.textContent =
-      (member.age ? member.age + ' ans · ' : '') +
-      (member.country || 'Pays non renseigné') +
-      (member.gender ? ' · ' + member.gender : '');
-
-    const bio = document.createElement('p');
-    bio.textContent = member.bio || 'Aucune biographie.';
-
-    const chatButton = document.createElement('button');
-    chatButton.textContent = 'Discuter 💬';
-    chatButton.onclick = () => ouvrirConversation(member.id);
-
-    details.appendChild(name);
-    details.appendChild(info);
-    details.appendChild(bio);
-    details.appendChild(chatButton);
-    card.appendChild(avatar);
-    card.appendChild(details);
-    container.appendChild(card);
-  });
-}
-
-let membreActuel = null;
-
-async function ouvrirConversation(memberId) {
-  membreActuel = memberId;
-
-  const { data: userData, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !userData.user) {
-    alert("Connecte-toi pour discuter.");
-    return;
-  }
-
-  const { data: member, error } = await supabaseClient
-    .from('profiles')
-    .select('id, username')
-    .eq('id', memberId)
-    .single();
-
-  if (error || !member) {
-    alert("Impossible de trouver ce membre : " +
-      (error?.message || ""));
-    return;
-  }
-
-  document.getElementById('chatTitle').textContent =
-    "Conversation avec " + member.username;
-
-  document.getElementById('privateChat').classList.remove('hidden');
-
-  await chargerMessages();
-  }
-  
-async function envoyerMessage() {
-  const input = document.getElementById('privateMessageInput');
-  const content = input.value.trim();
-
-  if (!content) return;
-
-  const { data: userData, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !userData.user || !membreActuel) {
-    alert("Impossible d'envoyer le message.");
-    return;
-  }
-
-  const userId = userData.user.id;
-
-  const { data: existingMatch, error: matchError } =
-    await supabaseClient
-      .from('matches')
-      .select('id')
-      .or(
-        `and(user1.eq.${userId},user2.eq.${membreActuel}),and(user1.eq.${membreActuel},user2.eq.${userId})`
-      )
-      .maybeSingle();
-
-  if (matchError) {
-    alert("Erreur de conversation : " + matchError.message);
-    return;
-  }
-
-  let matchId = existingMatch?.id;
-
-  if (!matchId) {
-    const { data: newMatch, error: createError } =
-      await supabaseClient
-        .from('matches')
-        .insert({
-          user1: userId,
-          user2: membreActuel
-        })
-        .select('id')
-        .single();
-
-    if (createError) {
-      alert("Impossible de créer la conversation : " +
-        createError.message);
-      return;
-    }
-
-    matchId = newMatch.id;
-  }
-
-  const { error } = await supabaseClient
-    .from('messages')
-    .insert({
-      match_id: matchId,
-      sender_id: userId,
-      content: content,
-      message_type: 'text'
-    });
-
-  if (error) {
-    alert("Erreur d'envoi : " + error.message);
-    return;
-  }
-
-  input.value = '';
-  await chargerMessages();
-  }
- 
-async function chargerMessages() {
-  const container = document.getElementById('privateMessages');
-
-  if (!container || !membreActuel) return;
-
-  container.textContent = "Chargement des messages...";
-
-  const { data: userData, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !userData.user) {
-    container.textContent = "Connecte-toi pour voir les messages.";
-    return;
-  }
-
-  const userId = userData.user.id;
-
-  const { data: match, error: matchError } =
-    await supabaseClient
-      .from('matches')
-      .select('id')
-      .or(
-        `and(user1.eq.${userId},user2.eq.${membreActuel}),and(user1.eq.${membreActuel},user2.eq.${userId})`
-      )
-      .maybeSingle();
-
-  if (matchError) {
-    container.textContent =
-      "Erreur : " + matchError.message;
-    return;
-  }
-
-  if (!match) {
-    container.textContent = "Aucun message pour le moment.";
-    return;
-  }
-
-  const { data: messages, error } =
-    await supabaseClient
-      .from('messages')
-      .select('id, sender_id, content, created_at')
-      .eq('match_id', match.id)
-      .order('created_at', { ascending: true });
-
-  if (error) {
-    container.textContent =
-      "Erreur de chargement : " + error.message;
-    return;
-  }
-
-  container.innerHTML = "";
-
-  if (!messages || messages.length === 0) {
-    container.textContent = "Aucun message pour le moment.";
-    return;
-  }
-
-  messages.forEach(message => {
-    const bubble = document.createElement('div');
-    bubble.className = 'message';
-
-    if (message.sender_id === userId) {
-      bubble.classList.add('me');
-    }
-
-    bubble.textContent = message.content || "";
-
-    container.appendChild(bubble);
-  });
-
-  container.scrollTop = container.scrollHeight;
-  }
-  
-// Navigation entre les pages
-function showPage(id, button) {
-  const page = document.getElementById(id);
-
-  if (!page) {
-    console.error("Page introuvable :", id);
-    return;
-  }
-
-  document.querySelectorAll('.page').forEach(p => {
-    p.classList.remove('active');
-  });
-
-  page.classList.add('active');
-
-  document.querySelectorAll('nav button').forEach(b => {
-    b.classList.remove('active');
-  });
-
-  if (button) button.classList.add('active');
-
-  window.scrollTo(0, 0);
-
-  if (id === 'community') {
-    chargerMembres();
-  }
-}
-
-// Vérification de la connexion
-  async function verifierConnexion() {
-  const { data, error } =
-    await supabaseClient.auth.getSession();
-
-  if (!error && data.session) {
-    afficherUtilisateur(data.session.user);
-  }
-}
-
-verifierConnexion();
-</script>
-
-</body>
- </html>
-
- 
+‎<!DOCTYPE html>
+‎<html lang="fr">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1">
+‎<meta name="theme-color" content="#1769c2">
+‎<title>My Chats</title>
+‎
+‎<style>
+‎:root {
+‎  --blue: #1769c2;
+‎  --dark-blue: #10477f;
+‎  --light-blue: #eaf4ff;
+‎  --background: #f3f8ff;
+‎  --white: #ffffff;
+‎  --text: #203750;
+‎  --muted: #71849a;
+‎  --border: #d9e8f7;
+‎}
+‎
+‎* { box-sizing: border-box; }
+‎
+‎body {
+‎  margin: 0;
+‎  font-family: Arial, sans-serif;
+‎  background: var(--background);
+‎  color: var(--text);
+‎}
+‎
+‎header {
+‎  background: linear-gradient(135deg, #2989e8, #10477f);
+‎  color: white;
+‎  text-align: center;
+‎  padding: 25px 12px;
+‎}
+‎
+‎header h1 { margin: 0; font-size: 30px; }
+‎header p { margin-bottom: 0; }
+‎
+‎nav {
+‎  display: flex;
+‎  justify-content: center;
+‎  flex-wrap: wrap;
+‎  gap: 7px;
+‎  padding: 12px 5px;
+‎  background: white;
+‎  position: sticky;
+‎  top: 0;
+‎  z-index: 5;
+‎  box-shadow: 0 2px 8px #d8e6f5;
+‎}
+‎
+‎button {
+‎  border: 0;
+‎  border-radius: 22px;
+‎  padding: 12px 17px;
+‎  background: var(--blue);
+‎  color: white;
+‎  font-weight: bold;
+‎  cursor: pointer;
+‎}
+‎
+‎button:hover { opacity: .85; }
+‎
+‎nav button {
+‎  background: var(--light-blue);
+‎  color: var(--dark-blue);
+‎  padding: 10px 12px;
+‎}
+‎
+‎nav button.active {
+‎  background: var(--blue);
+‎  color: white;
+‎}
+‎
+‎main {
+‎  max-width: 850px;
+‎  margin: auto;
+‎  padding: 18px;
+‎}
+‎
+‎.page { display: none; }
+‎.page.active { display: block; }
+‎
+‎h2 { color: var(--dark-blue); }
+‎
+‎.intro, .card, .panel {
+‎  background: white;
+‎  border-radius: 16px;
+‎  padding: 20px;
+‎  box-shadow: 0 3px 12px #dce8f5;
+‎  margin-bottom: 15px;
+‎}
+‎
+‎.intro { text-align: center; }
+‎
+‎.cards {
+‎  display: grid;
+‎  grid-template-columns: repeat(2, 1fr);
+‎  gap: 12px;
+‎}
+‎
+‎.card {
+‎  text-align: center;
+‎  margin: 0;
+‎  padding: 15px;
+‎}
+‎
+‎@media (min-width: 650px) {
+‎  .cards { grid-template-columns: repeat(3, 1fr); }
+‎}
+‎
+‎.avatar {
+‎  width: 85px;
+‎  height: 85px;
+‎  margin: auto;
+‎  border-radius: 50%;
+‎  display: flex;
+‎  align-items: center;
+‎  justify-content: center;
+‎  background: linear-gradient(135deg, #58a9f4, #1769c2);
+‎  color: white;
+‎  font-size: 30px;
+‎  font-weight: bold;
+‎}
+‎
+‎.card h3 { color: var(--dark-blue); margin-bottom: 5px; }
+‎.card p { font-size: 13px; min-height: 35px; }
+‎
+‎input, textarea, select {
+‎  width: 100%;
+‎  padding: 13px;
+‎  margin: 8px 0;
+‎  border: 1px solid var(--border);
+‎  border-radius: 10px;
+‎  font-size: 15px;
+‎  background: white;
+‎  color: var(--text);
+‎}
+‎
+‎textarea { min-height: 85px; resize: vertical; }
+‎
+‎.message {
+‎  background: var(--light-blue);
+‎  padding: 12px;
+‎  border-radius: 13px;
+‎  margin: 9px 0;
+‎}
+‎
+‎.message.me {
+‎  background: #d6eaff;
+‎  text-align: right;
+‎}
+‎
+‎.small { font-size: 12px; color: var(--muted); }
+‎
+‎.notice {
+‎  background: #eaf4ff;
+‎  border-radius: 12px;
+‎  padding: 12px;
+‎  font-size: 13px;
+‎}
+‎
+‎footer {
+‎  text-align: center;
+‎  padding: 20px;
+‎  color: var(--muted);
+‎}
+‎
+‎.hidden { display: none !important; }
+‎
+‎/* MY CHATS — espace personnel et navigation mobile */
+‎:root { --navy:#123e70; --soft:#f5f9ff; --shadow:0 8px 24px rgba(20,70,120,.09); }
+‎body { background:var(--soft); }
+‎header { padding:22px 14px; }
+‎nav { justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; padding:10px; }
+‎nav button { white-space:nowrap; flex:0 0 auto; }
+‎main { max-width:1040px; }
+‎.panel { box-shadow:var(--shadow); }
+‎input:focus, textarea:focus, select:focus { outline:2px solid #9bcaff; border-color:var(--blue); }
+‎button:focus-visible { outline:3px solid #9bcaff; outline-offset:2px; }
+‎.app-layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:18px; align-items:start; }
+‎.side-menu { position:sticky; top:76px; background:#fff; border-radius:16px; padding:12px; box-shadow:var(--shadow); }
+‎.side-menu button { display:block; width:100%; text-align:left; margin:4px 0; background:transparent; color:var(--text); border-radius:10px; }
+‎.side-menu button.active, .side-menu button:hover { background:var(--light-blue); color:var(--dark-blue); }
+‎.profile-hero { text-align:center; padding:22px; background:linear-gradient(135deg,#eaf4ff,#fff); border-radius:16px; }
+‎.avatar-photo { width:112px; height:112px; object-fit:cover; border-radius:50%; border:4px solid white; box-shadow:0 2px 12px #c8def4; }
+‎.profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+‎.profile-tab { display:none; }
+‎.profile-tab.active { display:block; }
+‎.settings-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid var(--border); }
+‎.settings-row:last-child { border-bottom:0; }
+‎.settings-row p { margin:4px 0; }
+‎.secondary-btn { background:#eaf4ff; color:#10477f; }
+‎.danger-btn { background:#a93232; color:white; }
+‎.member-card { display:flex; align-items:flex-start; gap:12px; }
+‎.member-card .avatar-photo { width:66px; height:66px; flex:0 0 66px; }
+‎.member-card .member-info { min-width:0; flex:1; }
+‎.form-help { color:var(--muted); font-size:12px; }
+‎@media(max-width:700px) {
+‎.app-layout { display:block; }
+‎.side-menu { position:static; display:flex; overflow-x:auto; gap:5px; margin-bottom:14px; }
+‎.side-menu button { width:auto; white-space:nowrap; }
+‎.profile-grid { grid-template-columns:1fr; }
+‎main { padding:12px; }
+‎nav { top:0; }
+‎}
+‎
+‎</style>
+‎</head>
+‎
+‎<body>
+‎
+‎<header>
+‎  <h1>💙 My Chats</h1>
+‎  <p>Connecte-toi, partage et fais de nouvelles rencontres.</p>
+‎</header>
+‎
+‎<nav>
+‎  <button class="active" onclick="showPage('home',this)">Accueil</button>
+‎  <button onclick="showPage('community',this)">Communauté</button>
+‎  <button onclick="showPage('characters',this)">Personnages IA</button>
+‎  <button onclick="showPage('relations',this)">Relations</button>
+‎  <button onclick="showPage('profile',this)">Mon profil</button>
+‎</nav>
+‎
+‎<main>
+‎<div class="app-layout">
+‎<aside class="side-menu" aria-label="Menu personnel">
+‎  <button class="active" onclick="showPage('home',null)">🏠 Accueil</button>
+‎  <button onclick="showPage('community',null)">🌍 Communauté</button>
+‎  <button onclick="showPage('characters',null)">🤖 Personnages IA</button>
+‎  <button onclick="showPage('relations',null)">💞 Relations</button>
+‎  <button onclick="showPage('profile',null)">👤 Mon profil</button>
+‎  <button onclick="showPage('settings',null)">⚙️ Paramètres</button>
+‎</aside>
+‎<div class="app-content">
+‎
+‎<section id="home" class="page active">
+‎  <div class="intro">
+‎    <h2>Bienvenue sur My Chats 💙</h2>
+‎    <p>Un espace pour discuter, partager et découvrir de nouvelles histoires.</p>
+‎  </div>
+‎
+‎
+‎<div class="panel">
+‎  <h3>Créer mon compte 💙</h3>
+‎
+‎  <div style="display:flex;gap:8px;flex-wrap:wrap">
+‎    <button type="button" onclick="showAuth('email')">
+‎      Par e-mail
+‎    </button>
+‎    <button type="button" onclick="showAuth('phone')">
+‎      Par téléphone
+‎    </button>
+‎  </div>
+‎
+‎  <!-- INSCRIPTION PAR EMAIL -->
+‎  <div id="emailAuth">
+‎    <h4>Compte par e-mail</h4>
+‎
+‎    <input id="authUsername" type="text"
+‎      placeholder="Nom d'utilisateur">
+‎
+‎    <input id="authEmail" type="email"
+‎      placeholder="Adresse e-mail">
+‎
+‎    <input id="authPassword" type="password"
+‎      placeholder="Mot de passe (8 caractères minimum)">
+‎
+‎    <input id="authBirthDate" type="date">
+‎
+‎    <input id="authCountry" type="text"
+‎      placeholder="Pays">
+‎
+‎    <select id="authGender">
+‎      <option value="">Choisir ton genre</option>
+‎      <option value="Homme">Homme</option>
+‎      <option value="Femme">Femme</option>
+‎    </select>
+‎
+‎    <button onclick="registerUser()">Créer mon compte</button>
+‎    <button onclick="loginUser()">Se connecter</button>
+‎    <button type="button" class="secondary-btn" onclick="motDePasseOublie()">Mot de passe oublié ?</button>
+‎  </div>
+‎
+‎  <!-- INSCRIPTION PAR TELEPHONE -->
+‎  <div id="phoneAuth" class="hidden">
+‎    <h4>Compte par téléphone 📱</h4>
+‎
+‎    <input id="phoneUsername" type="text"
+‎      placeholder="Nom d'utilisateur">
+‎
+‎    <input id="phoneNumber" type="tel"
+‎      placeholder="+223XXXXXXXX">
+‎
+‎    <input id="phonePassword" type="password"
+‎      placeholder="Mot de passe (8 caractères minimum)">
+‎
+‎    <input id="phoneBirthDate" type="date">
+‎
+‎    <input id="phoneCountry" type="text"
+‎      placeholder="Pays">
+‎
+‎    <select id="phoneGender">
+‎      <option value="">Choisir ton genre</option>
+‎      <option value="Homme">Homme</option>
+‎      <option value="Femme">Femme</option>
+‎    </select>
+‎
+‎    <button onclick="registerPhone()">
+‎      Recevoir mon code SMS
+‎    </button>
+‎
+‎    <div id="phoneVerification" class="hidden">
+‎      <p>Entre le code de confirmation reçu par SMS :</p>
+‎
+‎      <input id="phoneOTP" type="text"
+‎        inputmode="numeric"
+‎        maxlength="6"
+‎        placeholder="Code à 6 chiffres">
+‎
+‎      <button onclick="verifyPhone()">
+‎        Confirmer mon numéro
+‎      </button>
+‎    </div>
+‎
+‎    <hr>
+‎
+‎    <h4>Déjà inscrit par téléphone ?</h4>
+‎
+‎    <input id="phoneLogin" type="tel"
+‎      placeholder="+223XXXXXXXX">
+‎
+‎    <input id="phoneLoginPassword" type="password"
+‎      placeholder="Ton mot de passe">
+‎
+‎    <button onclick="loginPhone()">
+‎      Se connecter
+‎    </button>
+‎  </div>
+‎
+‎  <p id="authMessage" class="small"></p>
+‎  <p id="loggedUser"></p>
+‎
+‎  <button id="logoutButton" class="hidden"
+‎    onclick="logoutUser()">
+‎    Se déconnecter
+‎  </button>
+‎  </div>
+‎  
+‎  
+‎
+‎  <div class="panel">
+‎    <h3>Bienvenue dans notre communauté</h3>
+‎    <p>Retrouve les autres membres et découvre les personnages IA.</p>
+‎  </div>
+‎</section>
+‎
+‎
+‎<section id="community" class="page">
+‎  <h2>Communauté 💬</h2>
+‎
+‎  <div class="panel">
+‎    <h3>Les membres de My Chats 💙</h3>
+‎    <p>Découvre les membres et fais de nouvelles rencontres.</p>
+‎
+‎    <div id="membersList">
+‎      Chargement des membres...
+‎    </div>
+‎  </div>
+‎
+‎<div class="panel hidden" id="privateChat">
+‎  <h3 id="chatTitle">Conversation privée</h3>
+‎
+‎  <div id="privateMessages">
+‎    Aucun message pour le moment.
+‎  </div>
+‎
+‎  <input
+‎    id="privateMessageInput"
+‎    placeholder="Écris ton message..."
+‎  >
+‎
+‎  <button onclick="envoyerMessage()">
+‎    Envoyer 💙
+‎  </button>
+‎</div>
+‎</section>
+‎  
+‎
+‎<section id="characters" class="page">
+‎  <h2>Nos personnages IA 💙</h2>
+‎  <p>Choisis ton personnage et découvre son histoire.</p>
+‎
+‎  <div class="cards">
+‎
+‎    <div class="card">
+‎      <div class="avatar">D</div>
+‎      <h3>Deboua</h3>
+‎      <p>Réservé, mystérieux, voix grave.</p>
+‎      <button onclick="openCharacter('Deboua')">Rencontrer</button>
+‎    </div>
+‎
+‎    <div class="card">
+‎      <div class="avatar">M</div>
+‎      <h3>Mohamed</h3>
+‎      <p>Intelligent, ambitieux et surprenant.</p>
+‎      <button onclick="openCharacter('Mohamed')">Rencontrer</button>
+‎    </div>
+‎
+‎    <div class="card">
+‎      <div class="avatar">D</div>
+‎      <h3>Demba</h3>
+‎      <p>Sociable, drôle et plein de secrets.</p>
+‎      <button onclick="openCharacter('Demba')">Rencontrer</button>
+‎    </div>
+‎
+‎    <div class="card">
+‎      <div class="avatar">A</div>
+‎      <h3>Awa</h3>
+‎      <p>Sensible, amoureuse et déterminée.</p>
+‎      <button onclick="openCharacter('Awa')">Rencontrer</button>
+‎    </div>
+‎
+‎    <div class="card">
+‎      <div class="avatar">B</div>
+‎      <h3>Bintou</h3>
+‎      <p>Indépendante et courageuse.</p>
+‎      <button onclick="openCharacter('Bintou')">Rencontrer</button>
+‎    </div>
+‎
+‎    <div class="card">
+‎      <div class="avatar">L</div>
+‎      <h3>Lama</h3>
+‎      <p>Douce, intelligente et mystérieuse.</p>
+‎      <button onclick="openCharacter('Lama')">Rencontrer</button>
+‎    </div>
+‎
+‎  </div>
+‎
+‎  <div class="panel hidden" id="characterChat">
+‎    <h2 id="characterName"></h2>
+‎    <div id="characterMessages"></div>
+‎    <input id="characterInput" placeholder="Écris ton message...">
+‎    <button onclick="sendCharacterMessage()">Envoyer</button>
+‎    <p class="small">Les réponses sont actuellement des démonstrations, en attendant la connexion de la véritable IA.</p>
+‎  </div>
+‎</section>
+‎
+‎<section id="relations" class="page">
+‎  <h2>Mes relations 💙</h2>
+‎
+‎  <div class="panel">
+‎    <h3>Relations avec les personnages</h3>
+‎    <p>Chaque histoire pourra évoluer selon les conversations et les décisions.</p>
+‎    <p>💙 Amitié</p>
+‎    <p>🤝 Rapprochement</p>
+‎    <p>💕 Relation amoureuse</p>
+‎  </div>
+‎
+‎  <div class="panel">
+‎    <h3>Relations avec les utilisateurs</h3>
+‎    <p>Tu pourras retrouver tes contacts et tes demandes de conversation.</p>
+‎  </div>
+‎</section>
+‎
+‎<section id="profile" class="page">
+‎  <h2>Mon espace personnel 👤</h2>
+‎  <div class="profile-hero">
+‎    <img id="avatarPreview" class="avatar-photo"
+‎      src="https://placehold.co/220x220/eaf4ff/1769c2?text=My+Chats" alt="Photo de profil">
+‎    <h3 id="profileDisplayName">Mon profil</h3>
+‎    <p id="profileDisplayMeta" class="small">Ton espace personnel My Chats</p>
+‎  </div>
+‎  <div class="panel">
+‎    <div class="profile-grid">
+‎      <button class="secondary-btn" onclick="showProfileTab('personal',this)">✏️ Informations personnelles</button>
+‎      <button class="secondary-btn" onclick="showProfileTab('security',this)">🔐 Sécurité du compte</button>
+‎      <button class="secondary-btn" onclick="showProfileTab('privacy',this)">🛡️ Confidentialité</button>
+‎      <button class="secondary-btn" onclick="showProfileTab('account',this)">📋 Mon compte</button>
+‎    </div>
+‎  </div>
+‎
+‎  <div id="profileTab-personal" class="profile-tab active panel">
+‎    <h3>Modifier mon profil</h3>
+‎    <label for="avatarFile">Photo de profil (JPG, PNG ou WEBP, 5 Mo maximum)</label>
+‎    <input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp">
+‎    <input id="username" maxlength="30" placeholder="Ton pseudonyme">
+‎    <input id="profileCountry" maxlength="80" placeholder="Ton pays">
+‎    <select id="profileGender">
+‎      <option value="">Choisir ton genre</option>
+‎      <option value="Homme">Homme</option>
+‎      <option value="Femme">Femme</option>
+‎    </select>
+‎    <textarea id="bio" maxlength="300" placeholder="Présente-toi en quelques mots (300 caractères maximum)"></textarea>
+‎    <button type="button" onclick="saveProfile()">Enregistrer mon profil 💙</button>
+‎    <p id="profileMessage" class="small" aria-live="polite"></p>
+‎  </div>
+‎
+‎  <div id="profileTab-security" class="profile-tab panel">
+‎    <h3>Sécurité et mot de passe 🔐</h3>
+‎    <p>Choisis un mot de passe personnel et ne le partage avec personne.</p>
+‎    <input id="newPassword" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe (8 caractères minimum)">
+‎    <input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Confirmer le nouveau mot de passe">
+‎    <button onclick="changerMotDePasse()">Modifier mon mot de passe</button>
+‎    <p id="passwordMessage" class="small" aria-live="polite"></p>
+‎    <hr>
+‎    <h4>Mot de passe oublié ?</h4>
+‎    <p class="form-help">Déconnecté(e), utilise le formulaire de connexion avec ton adresse e-mail puis « Mot de passe oublié ? » pour recevoir un lien de réinitialisation.</p>
+‎  </div>
+‎
+‎  <div id="profileTab-privacy" class="profile-tab panel">
+‎    <h3>Confidentialité 🛡️</h3>
+‎    <div class="settings-row">
+‎      <div><strong>Afficher mon profil dans la communauté</strong><p class="form-help">Autorise les autres membres à découvrir ton profil public.</p></div>
+‎      <input id="privacyDiscoverable" type="checkbox" checked style="width:auto" onchange="saveLocalSetting('discoverable',this.checked)">
+‎    </div>
+‎    <div class="settings-row">
+‎      <div><strong>Afficher ma biographie</strong><p class="form-help">Contrôle l'affichage de ta présentation publique.</p></div>
+‎      <input id="privacyBio" type="checkbox" checked style="width:auto" onchange="saveLocalSetting('showBio',this.checked)">
+‎    </div>
+‎    <p class="form-help">Ces options d'interface sont enregistrées sur cet appareil. La visibilité réelle des données dépend aussi des règles RLS et de la vue publique Supabase.</p>
+‎  </div>
+‎
+‎  <div id="profileTab-account" class="profile-tab panel">
+‎    <h3>Informations du compte</h3>
+‎    <p id="accountEmail">Adresse du compte : —</p>
+‎    <p id="accountPhone">Téléphone : —</p>
+‎    <p id="accountStatus" class="small">Connecte-toi pour consulter ton compte.</p>
+‎    <button class="danger-btn" onclick="logoutUser()">Se déconnecter</button>
+‎  </div>
+‎</section>
+‎
+‎<section id="settings" class="page">
+‎  <h2>Paramètres ⚙️</h2>
+‎  <div class="panel">
+‎    <h3>Préférences de l'application</h3>
+‎    <div class="settings-row">
+‎      <div><strong>Notifications</strong><p class="form-help">Activer les alertes dans l'application.</p></div>
+‎      <input id="settingNotifications" type="checkbox" checked style="width:auto" onchange="saveLocalSetting('notifications',this.checked)">
+‎    </div>
+‎    <div class="settings-row">
+‎      <div><strong>Afficher les biographies</strong><p class="form-help">Afficher les présentations des membres.</p></div>
+‎      <input id="settingBios" type="checkbox" checked style="width:auto" onchange="saveLocalSetting('showBio',this.checked)">
+‎    </div>
+‎  </div>
+‎  <div class="panel">
+‎    <h3>Compte et sécurité</h3>
+‎    <button class="secondary-btn" onclick="showPage('profile',null);showProfileTab('security')">🔐 Modifier mon mot de passe</button>
+‎    <button class="secondary-btn" onclick="showPage('profile',null);showProfileTab('account')">👤 Informations du compte</button>
+‎    <button class="secondary-btn" onclick="showPage('profile',null);showProfileTab('privacy')">🛡️ Confidentialité</button>
+‎  </div>
+‎  <div class="panel">
+‎    <h3>À propos de My Chats</h3>
+‎    <p>My Chats est un espace de discussion, de découverte et d'histoires interactives.</p>
+‎    <p class="small">Version communautaire en évolution · 2026</p>
+‎  </div>
+‎</section>
+‎</div></div>
+‎</main>
+‎
+‎<footer>
+‎  My Chats © 2026
+‎  <p>Les personnages sont fictifs et générés par intelligence artificielle.</p>
+‎</footer>
+‎
+‎<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+‎
+‎<script>
+‎const SUPABASE_URL = "https://dncfwitqufzkagtkgxmd.supabase.co";
+‎const SUPABASE_ANON_KEY = "sb_publishable_mtUMCiYMqscB7_-HUrJw5g_pf63oxRN";
+‎
+‎const supabaseClient = supabase.createClient(
+‎  SUPABASE_URL,
+‎  SUPABASE_ANON_KEY
+‎);
+‎
+‎function showPage(id, button) {
+‎  document.querySelectorAll('.page').forEach(p =>
+‎    p.classList.remove('active')
+‎  );
+‎
+‎  document.getElementById(id).classList.add('active');
+‎
+‎  document.querySelectorAll('nav button').forEach(b =>
+‎    b.classList.remove('active')
+‎  );
+‎
+‎  if (button) button.classList.add('active');
+‎if (id === 'community') {
+‎  chargerMembres();
+‎  }
+‎  window.scrollTo(0, 0);
+‎}
+‎
+‎let selectedCharacter = "";
+‎
+‎const introductions = {
+‎  Deboua: "Salut... Moi c'est Deboua. Je ne parle pas beaucoup, mais j'aime les conversations sincères. Tu voulais me parler ?",
+‎  Mohamed: "Salut ! Moi c'est Mohamed. J'aime découvrir les gens et parler de projets. Et toi ?",
+‎  Demba: "Eh salut ! Moi c'est Demba. Toujours prêt pour une bonne conversation !",
+‎  Awa: "Coucou... Je suis Awa. J'ai beaucoup de choses dans le cœur, surtout concernant Deboua. Et toi, comment vas-tu ?",
+‎  Bintou: "Bonjour ! Moi c'est Bintou. J'aime la liberté, la sincérité et les personnes authentiques.",
+‎  Lama: "Bonsoir... Je suis Lama. J'aime les conversations profondes et les petits secrets."
+‎};
+‎
+‎function openCharacter(name) {
+‎  selectedCharacter = name;
+‎
+‎  document.getElementById('characterChat').classList.remove('hidden');
+‎
+‎  document.getElementById('characterName').textContent =
+‎    "Conversation avec " + name;
+‎
+‎  document.getElementById('characterMessages').innerHTML = "";
+‎
+‎  const message = document.createElement('div');
+‎  message.className = 'message';
+‎  message.textCont ‎
+‎reply = document.createElement('div');
+‎  reply.className = 'message';
+‎  reply.textContent =
+‎    "Merci pour ton message ! Ma véritable intelligence artificielle sera bientôt connectée pour te répondre personnellement.";
+‎
+‎  area.appendChild(reply);
+‎  input.value = "";
+‎}
+‎
+‎let currentAvatarUrl = null;
+‎
+‎function showProfileTab(tab, button) {
+‎  document.querySelectorAll('.profile-tab').forEach(el => el.classList.remove('active'));
+‎  const target = document.getElementById('profileTab-' + tab);
+‎  if (target) target.classList.add('active');
+‎}
+‎
+‎function saveLocalSetting(key, value) {
+‎  try { localStorage.setItem('myChats_' + key, value ? '1' : '0'); } catch(e) {}
+‎}
+‎
+‎function loadLocalSettings() {
+‎  const settings = [
+‎    ['privacyDiscoverable','discoverable',true],
+‎    ['privacyBio','showBio',true],
+‎    ['settingNotifications','notifications',true],
+‎    ['settingBios','showBio',true]
+‎  ];
+‎  settings.forEach(([id,key,fallback]) => {
+‎    const el = document.getElementById(id);
+‎    if (!el) return;
+‎    let value = fallback;
+‎    try {
+‎      const stored = localStorage.getItem('myChats_' + key);
+‎      if (stored !== null) value = stored === '1';
+‎    } catch(e) {}
+‎    el.checked = value;
+‎  });
+‎}
+‎
+‎async function chargerProfil() {
+‎  const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+‎  if (userError || !userData.user) return;
+‎  const user = userData.user;
+‎  document.getElementById('accountEmail').textContent = 'Adresse e-mail : ' + (user.email || 'Non renseignée');
+‎  document.getElementById('accountPhone').textContent = 'Téléphone : ' + (user.phone || 'Non renseigné');
+‎  document.getElementById('accountStatus').textContent = 'Compte connecté.';
+‎  const { data: profile, error } = await supabaseClient.from('profiles')
+‎    .select('username, country, gender, bio, avatar_url')
+‎    .eq('id', user.id).maybeSingle();
+‎  if (error) {
+‎    document.getElementById('profileMessage').textContent = 'Chargement impossible : ' + error.message;
+‎    return;
+‎  }
+‎  if (profile) {
+‎    document.getElementById('username').value = profile.username || '';
+‎    document.getElementById('profileCountry').value = profile.country || '';
+‎    document.getElementById('profileGender').value = profile.gender || '';
+‎    document.getElementById('bio').value = profile.bio || '';
+‎    currentAvatarUrl = profile.avatar_url || null;
+‎    if (currentAvatarUrl) document.getElementById('avatarPreview').src = currentAvatarUrl;
+‎    document.getElementById('profileDisplayName').textContent = profile.username || 'Mon profil';
+‎    document.getElementById('profileDisplayMeta').textContent =
+‎      [profile.country, profile.gender].filter(Boolean).join(' · ') || 'Ton espace personnel My Chats';
+‎  }
+‎}
+‎
+‎document.getElementById('avatarFile').addEventListener('change', function() {
+‎  const file = this.files && this.files[0];
+‎  if (!file) return;
+‎  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+‎    document.getElementById('profileMessage').textContent = 'Choisis une image JPG, PNG ou WEBP.';
+‎    this.value = ''; return;
+‎  }
+‎  if (file.size > 5 * 1024 * 1024) {
+‎    document.getElementById('profileMessage').textContent = 'La photo ne doit pas dépasser 5 Mo.';
+‎    this.value = ''; return;
+‎  }
+‎  document.getElementById('avatarPreview').src = URL.createObjectURL(file);
+‎});
+‎
+‎async function saveProfile() {
+‎  const message = document.getElementById('profileMessage');
+‎  const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+‎  if (userError || !userData.user) { message.textContent = 'Connecte-toi pour modifier ton profil.'; return; }
+‎  const name = document.getElementById('username').value.trim();
+‎  if (!name) { message.textContent = 'Choisis un pseudonyme.'; return; }
+‎  const fileInput = document.getElementById('avatarFile');
+‎  let avatarUrl = currentAvatarUrl;
+‎  if (fileInput.files && fileInput.files[0]) {
+‎    const file = fileInput.files[0];
+‎    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+‎    const path = userData.user.id + '/avatar_' + Date.now() + '.' + (['jpg','jpeg','png','webp'].includes(ext) ? ext : 'jpg');
+‎    message.textContent = 'Envoi de la photo...';
+‎    const { error: uploadError } = await supabaseClient.storage.from('avatars')
+‎      .upload(path, file, { cacheControl:'3600', upsert:false, contentType:file.type });
+‎    if (uploadError) { message.textContent = 'Erreur photo : ' + uploadError.message; return; }
+‎    avatarUrl = supabaseClient.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+‎  }
+‎  message.textContent = 'Enregistrement...';
+‎  const { error } = await supabaseClient.from('profiles').update({
+‎    username:name,
+‎    country:document.getElementById('profileCountry').value.trim() || null,
+‎    gender:document.getElementById('profileGender').value || null,
+‎    bio:document.getElementById('bio').value.trim() || null,
+‎    avatar_url:avatarUrl
+‎  }).eq('id', userData.user.id);
+‎  if (error) { message.textContent = 'Erreur : ' + error.message; return; }
+‎  currentAvatarUrl = avatarUrl;
+‎  document.getElementById('profileDisplayName').textContent = name;
+‎  document.getElementById('profileMessage').textContent = 'Profil enregistré avec succès 💙';
+‎  fileInput.value = '';
+‎}
+‎
+‎async function motDePasseOublie() {
+‎‎
+‎const email = document.getElementById('authEmail').value.trim();
+‎  const msg = document.getElementById('authMessage');
+‎  if (!email) { msg.textContent = "Entre ton adresse e-mail pour recevoir le lien."; return; }
+‎  msg.textContent = 'Envoi du lien...';
+‎  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+‎    redirectTo: 'https://keitaniarga487-svg.github.io/Secret-Desire/'
+‎  });
+‎  msg.textContent = error ? 'Erreur : ' + error.message :
+‎    'Si cette adresse correspond à un compte, un lien vient d’être envoyé. Vérifie aussi les courriers indésirables.';
+‎}
+‎
+‎async function changerMotDePasse() {
+‎  const password = document.getElementById('newPassword').value;
+‎  const confirm = document.getElementById('confirmNewPassword').value;
+‎  const msg = document.getElementById('passwordMessage');
+‎  if (password.length < 8) { msg.textContent = 'Le mot de passe doit contenir au moins 8 caractères.'; return; }
+‎  if (password !== confirm) { msg.textContent = 'Les deux mots de passe ne correspondent pas.'; return; }
+‎  const { data } = await supabaseClient.auth.getSession();
+‎  if (!data.session) { msg.textContent = 'Connecte-toi ou utilise le lien de récupération reçu par e-mail.'; return; }
+‎  msg.textContent = 'Modification en cours...';
+‎  const { error } = await supabaseClient.auth.updateUser({ password });
+‎  if (error) { msg.textContent = 'Erreur : ' + error.message; return; }
+‎  document.getElementById('newPassword').value = '';
+‎  document.getElementById('confirmNewPassword').value = '';
+‎  msg.textContent = 'Mot de passe modifié avec succès 💙';
+‎}
+‎
+‎
+‎
+‎
+‎
+‎function showAuth(type) {
+‎  document.getElementById('emailAuth').classList.toggle(
+‎    'hidden', type !== 'email'
+‎  );
+‎
+‎  document.getElementById('phoneAuth').classList.toggle(
+‎    'hidden', type !== 'phone'
+‎  );
+‎
+‎  document.getElementById('authMessage').textContent = "";
+‎}
+‎
+‎
+‎async function registerPhone() {
+‎  const username = document.getElementById('phoneUsername').value.trim();
+‎  const phone = document.getElementById('phoneNumber').value.trim();
+‎  const password = document.getElementById('phonePassword').value;
+‎  const birthDate = document.getElementById('phoneBirthDate').value;
+‎  const country = document.getElementById('phoneCountry').value.trim();
+‎  const gender = document.getElementById('phoneGender').value;
+‎  const msg = document.getElementById('authMessage');
+‎
+‎  if (!username || !phone || !password ||
+‎      !birthDate || !country || !gender) {
+‎    msg.textContent = "Remplis tous les champs.";
+‎    return;
+‎  }
+‎
+‎  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+‎    msg.textContent = "Entre ton numéro au format international, par exemple +223XXXXXXXX.";
+‎    return;
+‎  }
+‎
+‎  if (password.length < 8) {
+‎    msg.textContent = "Le mot de passe doit contenir au moins 8 caractères.";
+‎    return;
+‎  }
+‎
+‎  const parts = birthDate.split('-').map(Number);
+‎  const birth = new Date(parts[0], parts[1] - 1, parts[2]);
+‎  const today = new Date();
+‎
+‎  if (
+‎    birth.getFullYear() !== parts[0] ||
+‎    birth.getMonth() !== parts[1] - 1 ||
+‎    birth.getDate() !== parts[2] ||
+‎    birth > today
+‎  ) {
+‎    msg.textContent = "Date de naissance invalide.";
+‎    return;
+‎  }
+‎
+‎  let age = today.getFullYear() - parts[0];
+‎
+‎  if (
+‎    today.getMonth() < parts[1] - 1 ||
+‎    (today.getMonth() === parts[1] - 1 &&
+‎     today.getDate() < parts[2])
+‎  ) {
+‎    age--;
+‎  }
+‎
+‎  if (age < 18 || age > 120) {
+‎    msg.textContent = "My Chats est réservé aux personnes de 18 ans et plus.";
+‎    return;
+‎  }
+‎
+‎  msg.textContent = "Préparation de l'inscription...";
+‎
+‎  const { data, error } = await supabaseClient.auth.signUp({
+‎    phone: phone,
+‎    password: password,
+‎    options: {
+‎      channel: 'sms',
+‎      data: {
+‎        username: username,
+‎        birth_date: birthDate,
+‎        country: country,
+‎        gender: gender
+‎      }
+‎    }
+‎  });
+‎
+‎  if (error) {
+‎    msg.textContent = "Erreur : " + error.message;
+‎    return;
+‎  }
+‎
+‎  document.getElementById('phoneVerification')
+‎    .classList.remove('hidden');
+‎
+‎  msg.textContent =
+‎    "Demande envoyée. Entre le code SMS si tu l'as reçu.";
+‎}
+‎
+‎
+‎async function verifyPhone() {
+‎  const phone = document.getElementById('phoneNumber').value.trim();
+‎  const token = document.getElementById('phoneOTP').value.trim();
+‎  const msg = document.getElementById('authMessage');
+‎
+‎  if (!token) {
+‎    msg.textContent = "Entre le code reçu.";
+‎    return;
+‎  }
+‎
+‎  const { data, error } = await supabaseClient.auth.verifyOtp({
+‎    phone: phone,
+‎    token: token,
+‎    type: 'sms'
+‎  });
+‎
+‎  if (error) {
+‎    msg.textContent = "Erreur de confirmation : " + error.message;
+‎    return;
+‎  }
+‎
+‎  afficherUtilisateur(data.user);
+‎  msg.textContent = "Numéro confirmé ! Bienvenue sur My Chats.";
+‎}
+‎
+‎
+‎async function loginPhone() {
+‎  const phone = document.getElementById('phoneLogin').value.trim();
+‎  const password = document.getElementById('phoneLoginPassword').value;
+‎  const msg = document.getElementById('authMessage');
+‎
+‎  if (!phone || !password) {
+‎    msg.textContent = "Entre ton numéro et ton mot de passe.";
+‎    return;
+‎  }
+‎
+‎  const { data, error } =
+‎    await supabaseClient.auth.signInWithPassword({
+‎      phone: phone,
+‎      password: password
+‎    });
+‎
+‎  if (error) {
+‎    msg.textContent = "Erreur : " + error.message;
+‎    return;
+‎  }
+‎
+‎  afficherUtilisateur(data.user);
+‎  msg.textContent = "Connexion réussie !";
+‎  }
+‎  
+‎async function registerUser() {
+‎‎
+‎const username = document.getElementById('authUsername').value.trim();
+‎  const email = document.getElementById('authEmail').value.trim();
+‎  const password = document.getElementById('authPassword').value;
+‎  const birthDate = document.getElementById('authBirthDate').value;
+‎  const country = document.getElementById('authCountry').value.trim();
+‎  const gender = document.getElementById('authGender').value;
+‎  const msg = document.getElementById('authMessage');
+‎
+‎  if (!username || !email || !password ||
+‎      !birthDate || !country || !gender) {
+‎    msg.textContent = "Remplis tous les champs obligatoires.";
+‎    return;
+‎  }
+‎
+‎  if (password.length < 8) {
+‎    msg.textContent = "Le mot de passe doit contenir au moins 8 caractères.";
+‎    return;
+‎  }
+‎
+‎  const parts = birthDate.split('-').map(Number);
+‎  const today = new Date();
+‎
+‎  const birth = new Date(parts[0], parts[1] - 1, parts[2]);
+‎
+‎  if (
+‎    !birthDate ||
+‎    birth.getFullYear() !== parts[0] ||
+‎    birth.getMonth() !== parts[1] - 1 ||
+‎    birth.getDate() !== parts[2] ||
+‎    birth > today
+‎  ) {
+‎    msg.textContent = "Vérifie ta date de naissance.";
+‎    return;
+‎  }
+‎
+‎  let age = today.getFullYear() - parts[0];
+‎
+‎  if (
+‎    today.getMonth() < parts[1] - 1 ||
+‎    (today.getMonth() === parts[1] - 1 &&
+‎     today.getDate() < parts[2])
+‎  ) {
+‎    age--;
+‎  }
+‎
+‎  if (age < 18) {
+‎    msg.textContent = "My Chats est réservé aux personnes de 18 ans et plus.";
+‎    return;
+‎  }
+‎
+‎  if (age > 120) {
+‎    msg.textContent = "Vérifie ta date de naissance.";
+‎    return;
+‎  }
+‎
+‎  msg.textContent = "Création du compte en cours...";
+‎
+‎  
+‎const { data, error } = await supabaseClient.auth.signUp({
+‎  email,
+‎  password,
+‎  options: {
+‎    emailRedirectTo: "https://keitaniarga487-svg.github.io/Secret-Desire/",
+‎    data: {
+‎      username: username,
+‎      birth_date: birthDate,
+‎      country: country,
+‎      gender: gender
+‎    }
+‎  }
+‎});
+‎
+‎if (error) {
+‎  msg.textContent = "Erreur : " + error.message;
+‎  return;
+‎  }
+‎  
+‎
+‎    if (data.session) {
+‎    afficherUtilisateur(data.user);
+‎    msg.textContent = "Bienvenue sur My Chats !";
+‎  } else {
+‎    msg.textContent =
+‎      "Compte créé ! Vérifie ton email pour confirmer ton inscription.";
+‎    }
+‎  }
+‎  
+‎
+‎  
+‎async function loginUser() {
+‎  const email = document.getElementById('authEmail').value.trim();
+‎  const password = document.getElementById('authPassword').value;
+‎  const msg = document.getElementById('authMessage');
+‎
+‎  if (!email || !password) {
+‎    msg.textContent = "Entre ton email et ton mot de passe.";
+‎    return;
+‎  }
+‎
+‎  msg.textContent = "Connexion...";
+‎
+‎  const { data, error } = await supabaseClient.auth.signInWithPassword({
+‎    email,
+‎    password
+‎  });
+‎
+‎  if (error) {
+‎    msg.textContent = "Erreur : " + error.message;
+‎    return;
+‎  }
+‎
+‎  afficherUtilisateur(data.user);
+‎  msg.textContent = "Connexion réussie !";
+‎}
+‎
+‎function afficherUtilisateur(user) {
+‎  const username = user.user_metadata?.username || user.email;
+‎
+‎  document.getElementById('loggedUser').textContent =
+‎    "Bienvenue sur My Chats, " + username;
+‎
+‎  document.getElementById('logoutButton').classList.remove('hidden');
+‎  chargerProfil();
+‎}
+‎
+‎async function logoutUser() {
+‎  const { error } = await supabaseClient.auth.signOut();
+‎
+‎  if (error) {
+‎    document.getElementById('authMessage').textContent = error.message;
+‎    return;
+‎  }
+‎
+‎  document.getElementById('loggedUser').textContent = "";
+‎  document.getElementById('logoutButton').classList.add('hidden');
+‎  document.getElementById('authMessage').textContent = "Tu es déconnecté.";
+‎  const pm = document.getElementById('passwordMessage');
+‎  if (pm) pm.textContent = "";
+‎  ['newPassword','confirmNewPassword'].forEach(id => {
+‎    const el = document.getElementById(id); if (el) el.value = "";
+‎  });
+‎}
+‎
+‎async function chargerMembres() {
+‎  const container = document.getElementById('membersList');
+‎
+‎  const { data: userData, error: userError } =
+‎    await supabaseClient.auth.getUser();
+‎
+‎  if (userError || !userData.user) {
+‎    container.textContent = "Connecte-toi pour voir les membres.";
+‎    return;
+‎  }
+‎
+‎  container.textContent = "Chargement...";
+‎
+‎  const { data, error } = await supabaseClient
+‎    .from('public_profiles')
+‎    .select('id, username, country, gender, bio, age, avatar_url')
+‎    .neq('id', userData.user.id)
+‎    .order('username');
+‎
+‎  if (error) {
+‎    container.textContent =
+‎      "Erreur de chargement : " + error.message;
+‎    return;
+‎  }
+‎
+‎  container.innerHTML = "";
+‎
+‎  if (!data || data.length === 0) {
+‎    container.textContent = "Aucun autre membre pour le moment.";
+‎    return;
+‎  }
+‎
+‎  
+‎data.forEach(member => {
+‎  const card = document.createElement('div');
+‎  card.className = 'message';
+‎
+‎  const name = document.createElement('h3');
+‎  name.textContent = member.username;
+‎
+‎  const info = document.createElement('p');
+‎  info.textContent =
+‎    (member.age ? member.age + " ans · " : "") +
+‎    (member.country || "Pays non renseigné") +
+‎    " · " + (member.gender || "");
+‎
+‎  const bio = document.createElement('p');
+‎  bio.textContent = member.bio || "Aucune biographie.";
+‎
+‎  card.appendChild(name);
+‎  card.appendChild(info);
+‎  card.appendChild(bio);
+‎
+‎  const chatButton = document.createElement('button');
+‎  chatButton.textContent = 'Discuter 💬';
+‎  chatButton.onclick = () => ouvrirConversation(member.id);
+‎
+‎  card.appendChild(chatButton);
+‎  container.appendChild(card);
+‎  });
+‎}
+‎
+‎let membreActuel = null;
+‎
+‎async function ouvrirConversation(memberId) {
+‎  membreActuel = memberId;
+‎
+‎  const { data: userData, error: userError } =
+‎    await supabaseClient.auth.getUser();
+‎
+‎  if (userError || !userData.user) {
+‎    alert("Connecte-toi pour discuter.");
+‎    return;
+‎  }
+‎
+‎  const { data: member, error } = await supabaseClient
+‎    .from('profiles')
+‎    .select('id, username')
+‎    .eq('id', memberId)
+‎    .single();
+‎
+‎  if (error || !member) {
+‎    alert("Impossible de trouver ce membre : " +
+‎      (error?.message || ""));
+‎    return;
+‎  }
+‎
+‎  document.getElementById('chatTitle').textContent =
+‎    "Conversation avec " + member.username;
+‎
+‎  document.getElementById('privateChat').classList.remove('hidden');
+‎
+‎  await chargerMessages();
+‎  }
+‎  
+‎async function envoyerMessage() {
+‎  const input = document.getElementById('privateMessageInput');
+‎  const content = input.value.trim();
+‎
+‎  if (!content) return;
+‎
+‎  const { data: userData, error: userError } =
+‎    await supabaseClient.auth.getUser();
+‎
+‎  if (userError || !userData.user || !membreActuel) {
+‎    alert("Impossible d'envoyer le message.");
+‎    return;
+‎  }
+‎
+‎  const userId = userData.user.id;
+‎
+‎  const { data: existingMatch, error: matchError } =
+‎    await supabaseClient
+‎      .from('matches')
+‎      .select('id')
+‎      .or(
+‎        `and(user1.eq.${userId},user2.eq.${membreActuel}),and(user1.eq.${membreActuel},user2.eq.${userId})`
+‎      )
+‎      .maybeSingle();
+‎
+‎  if (matchError) {
+‎    alert("Erreur de conversation : " + matchError.message);
+‎    return;
+‎  }
+‎
+‎  let matchId = existingMatch?.id;
+‎
+‎  if (!matchId) {
+‎    const { data: newMatch, error: createError } =
+‎      await supabaseClient
+‎        .from('matches')
+‎        .insert({
+‎          user1: userId,
+‎          user2: membreActuel
+‎        })
+‎        .select('id')
+‎        .single();
+‎
+‎    if (createError) {
+‎      alert("Impossible de créer la conversation : " +
+‎        createError.message);
+‎      return;
+‎    }
+‎
+‎    matchId = newMatch.id;
+‎  }
+‎
+‎  const { error } = await supabaseClient
+‎    .from('messages')
+‎    .insert({
+‎      match_id: matchId,
+‎      sender_id: userId,
+‎      content: content,
+‎      message_type: 'text'
+‎    });
+‎
+‎  if (error) {
+‎    alert("Erreur d'envoi : " + error.message);
+‎    return;
+‎  }
+‎
+‎  input.value = '';
+‎  await chargerMessages();
+‎  }
+‎
+‎async function chargerMessages() {
+‎‎
+‎const container = document.getElementById('privateMessages');
+‎
+‎  if (!container || !membreActuel) return;
+‎
+‎  container.textContent = "Chargement des messages...";
+‎
+‎  const { data: userData, error: userError } =
+‎    await supabaseClient.auth.getUser();
+‎
+‎  if (userError || !userData.user) {
+‎    container.textContent = "Connecte-toi pour voir les messages.";
+‎    return;
+‎  }
+‎
+‎  const userId = userData.user.id;
+‎
+‎  const { data: match, error: matchError } =
+‎    await supabaseClient
+‎      .from('matches')
+‎      .select('id')
+‎      .or(
+‎        `and(user1.eq.${userId},user2.eq.${membreActuel}),and(user1.eq.${membreActuel},user2.eq.${userId})`
+‎      )
+‎      .maybeSingle();
+‎
+‎  if (matchError) {
+‎    container.textContent =
+‎      "Erreur : " + matchError.message;
+‎    return;
+‎  }
+‎
+‎  if (!match) {
+‎    container.textContent = "Aucun message pour le moment.";
+‎    return;
+‎  }
+‎
+‎  const { data: messages, error } =
+‎    await supabaseClient
+‎      .from('messages')
+‎      .select('id, sender_id, content, created_at')
+‎      .eq('match_id', match.id)
+‎      .order('created_at', { ascending: true });
+‎
+‎  if (error) {
+‎    container.textContent =
+‎      "Erreur de chargement : " + error.message;
+‎    return;
+‎  }
+‎
+‎  container.innerHTML = "";
+‎
+‎  if (!messages || messages.length === 0) {
+‎    container.textContent = "Aucun message pour le moment.";
+‎    return;
+‎  }
+‎
+‎  messages.forEach(message => {
+‎    const bubble = document.createElement('div');
+‎    bubble.className = 'message';
+‎
+‎    if (message.sender_id === userId) {
+‎      bubble.classList.add('me');
+‎    }
+‎
+‎    bubble.textContent = message.content || "";
+‎
+‎    container.appendChild(bubble);
+‎  });
+‎
+‎  container.scrollTop = container.scrollHeight;
+‎  }
+‎  
+‎// Navigation entre les pages
+‎function showPage(id, button) {
+‎  const page = document.getElementById(id);
+‎
+‎  if (!page) {
+‎    console.error("Page introuvable :", id);
+‎    return;
+‎  }
+‎
+‎  document.querySelectorAll('.page').forEach(p => {
+‎    p.classList.remove('active');
+‎  });
+‎
+‎  page.classList.add('active');
+‎
+‎  document.querySelectorAll('nav button').forEach(b => {
+‎    b.classList.remove('active');
+‎  });
+‎
+‎  if (button) button.classList.add('active');
+‎
+‎  window.scrollTo(0, 0);
+‎
+‎  if (id === 'community') {
+‎    chargerMembres();
+‎  }
+‎}
+‎
+‎// Vérification de la connexion
+‎async function verifierConnexion() {
+‎  const { data, error } =
+‎    await supabaseClient.auth.getSession();
+‎
+‎  if (!error && data.session) {
+‎    afficherUtilisateur(data.session.user);
+‎  }
+‎}
+‎
+‎loadLocalSettings();
+‎verifierConnexion();
+‎supabaseClient.auth.onAuthStateChange((event, session) => {
+‎  if (event === 'PASSWORD_RECOVERY') {
+‎    showPage('profile', null);
+‎    showProfileTab('security');
+‎    document.getElementById('passwordMessage').textContent =
+‎      'Lien vérifié. Choisis maintenant ton nouveau mot de passe.';
+‎  }
+‎  if (event === 'SIGNED_IN' && session) {
+‎    afficherUtilisateur(session.user);
+‎    chargerProfil();
+‎  }
+‎});
+‎</script>
+‎
+‎</body>
+‎</html>
+‎
