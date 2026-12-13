@@ -851,13 +851,19 @@ async function chargerMembres() {
     const bio = document.createElement('p');
     bio.textContent = member.bio || "Aucune biographie.";
 
-    card.appendChild(name);
-    card.appendChild(info);
-    card.appendChild(bio);
+    
+card.appendChild(name);
+card.appendChild(info);
+card.appendChild(bio);
 
-    container.appendChild(card);
-  });
-  }
+const chatButton = document.createElement('button');
+chatButton.textContent = 'Discuter 💬';
+
+chatButton.onclick = () => ouvrirConversation(member.id);
+
+card.appendChild(chatButton);
+container.appendChild(card);
+  
   
 async function verifierConnexion() {
   const { data, error } = await supabaseClient.auth.getSession();
