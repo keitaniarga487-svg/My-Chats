@@ -865,6 +865,39 @@ data.forEach(member => {
   });
 }
 
+let membreActuel = null;
+
+async function ouvrirConversation(memberId) {
+  membreActuel = memberId;
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert("Connecte-toi pour discuter.");
+    return;
+  }
+
+  const { data: member, error } = await supabaseClient
+    .from('profiles')
+    .select('id, username')
+    .eq('id', memberId)
+    .single();
+
+  if (error || !member) {
+    alert("Impossible de trouver ce membre : " +
+      (error?.message || ""));
+    return;
+  }
+
+  document.getElementById('chatTitle').textContent =
+    "Conversation avec " + member.username;
+
+  document.getElementById('privateChat').classList.remove('hidden');
+
+  await chargerMessages();
+  }
+  
 // Navigation entre les pages
 function showPage(id, button) {
   const page = document.getElementById(id);
