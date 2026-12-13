@@ -984,6 +984,79 @@ async function envoyerMessage() {
   input.value = '';
   await chargerMessages();
   }
+ 
+async function chargerMessages() {
+  const container = document.getElementById('privateMessages');
+
+  if (!container || !membreActuel) return;
+
+  container.textContent = "Chargement des messages...";
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    container.textContent = "Connecte-toi pour voir les messages.";
+    return;
+  }
+
+  const userId = userData.user.id;
+
+  const { data: match, error: matchError } =
+    await supabaseClient
+      .from('matches')
+      .select('id')
+      .or(
+        `and(user1.eq.${userId},user2.eq.${membreActuel}),and(user1.eq.${membreActuel},user2.eq.${userId})`
+      )
+      .maybeSingle();
+
+  if (matchError) {
+    container.textContent =
+      "Erreur : " + matchError.message;
+    return;
+  }
+
+  if (!match) {
+    container.textContent = "Aucun message pour le moment.";
+    return;
+  }
+
+  const { data: messages, error } =
+    await supabaseClient
+      .from('messages')
+      .select('id, sender_id, content, created_at')
+      .eq('match_id', match.id)
+      .order('created_at', { ascending: true });
+
+  if (error) {
+    container.textContent =
+      "Erreur de chargement : " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!messages || messages.length === 0) {
+    container.textContent = "Aucun message pour le moment.";
+    return;
+  }
+
+  messages.forEach(message => {
+    const bubble = document.createElement('div');
+    bubble.className = 'message';
+
+    if (message.sender_id === userId) {
+      bubble.classList.add('me');
+    }
+
+    bubble.textContent = message.content || "";
+
+    container.appendChild(bubble);
+  });
+
+  container.scrollTop = container.scrollHeight;
+  }
   
 // Navigation entre les pages
 function showPage(id, button) {
