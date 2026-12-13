@@ -915,6 +915,76 @@ async function ouvrirConversation(memberId) {
   await chargerMessages();
   }
   
+async function envoyerMessage() {
+  const input = document.getElementById('privateMessageInput');
+  const content = input.value.trim();
+
+  if (!content) return;
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user || !membreActuel) {
+    alert("Impossible d'envoyer le message.");
+    return;
+  }
+
+  const userId = userData.user.id;
+
+  const { data: existingMatch, error: matchError } =
+    await supabaseClient
+      .from('matches')
+      .select('id')
+      .or(
+        `and(user1.eq.${userId},user2.eq.${membreActuel}),and(user1.eq.${membreActuel},user2.eq.${userId})`
+      )
+      .maybeSingle();
+
+  if (matchError) {
+    alert("Erreur de conversation : " + matchError.message);
+    return;
+  }
+
+  let matchId = existingMatch?.id;
+
+  if (!matchId) {
+    const { data: newMatch, error: createError } =
+      await supabaseClient
+        .from('matches')
+        .insert({
+          user1: userId,
+          user2: membreActuel
+        })
+        .select('id')
+        .single();
+
+    if (createError) {
+      alert("Impossible de créer la conversation : " +
+        createError.message);
+      return;
+    }
+
+    matchId = newMatch.id;
+  }
+
+  const { error } = await supabaseClient
+    .from('messages')
+    .insert({
+      match_id: matchId,
+      sender_id: userId,
+      content: content,
+      message_type: 'text'
+    });
+
+  if (error) {
+    alert("Erreur d'envoi : " + error.message);
+    return;
+  }
+
+  input.value = '';
+  await chargerMessages();
+  }
+  
 // Navigation entre les pages
 function showPage(id, button) {
   const page = document.getElementById(id);
