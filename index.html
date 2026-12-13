@@ -864,7 +864,21 @@ chatButton.onclick = () => ouvrirConversation(member.id);
 card.appendChild(chatButton);
 container.appendChild(card);
   
-  
+function showPage(id, button) {
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active')
+  );
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  if (button) button.classList.add('active');
+
+  window.scrollTo(0, 0);
+  }  
 async function verifierConnexion() {
   const { data, error } = await supabaseClient.auth.getSession();
 
