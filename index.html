@@ -904,17 +904,6 @@ async function verifierConnexion() {
 }
 
 verifierConnexion();
-  
-  }  
-async function verifierConnexion() {
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (!error && data.session) {
-    afficherUtilisateur(data.session.user);
-  }
-}
-
-verifierConnexion();
 </script>
 
 </body>
