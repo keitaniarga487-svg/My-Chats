@@ -801,6 +801,62 @@ async function logoutUser() {
   document.getElementById('authMessage').textContent = "Tu es déconnecté.";
 }
 
+async function chargerMembres() {
+  const container = document.getElementById('membersList');
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    container.textContent = "Connecte-toi pour voir les membres.";
+    return;
+  }
+
+  container.textContent = "Chargement...";
+
+  const { data, error } = await supabaseClient
+    .from('public_profiles')
+    .select('id, username, country, gender, bio, age')
+    .neq('id', userData.user.id)
+    .order('username');
+
+  if (error) {
+    container.textContent =
+      "Erreur de chargement : " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Aucun autre membre pour le moment.";
+    return;
+  }
+
+  data.forEach(member => {
+    const card = document.createElement('div');
+    card.className = 'message';
+
+    const name = document.createElement('h3');
+    name.textContent = member.username;
+
+    const info = document.createElement('p');
+    info.textContent =
+      (member.age ? member.age + " ans · " : "") +
+      (member.country || "Pays non renseigné") +
+      " · " + (member.gender || "");
+
+    const bio = document.createElement('p');
+    bio.textContent = member.bio || "Aucune biographie.";
+
+    card.appendChild(name);
+    card.appendChild(info);
+    card.appendChild(bio);
+
+    container.appendChild(card);
+  });
+  }
+  
 async function verifierConnexion() {
   const { data, error } = await supabaseClient.auth.getSession();
 
