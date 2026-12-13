@@ -835,49 +835,76 @@ async function chargerMembres() {
     return;
   }
 
-  data.forEach(member => {
-    const card = document.createElement('div');
-    card.className = 'message';
-
-    const name = document.createElement('h3');
-    name.textContent = member.username;
-
-    const info = document.createElement('p');
-    info.textContent =
-      (member.age ? member.age + " ans · " : "") +
-      (member.country || "Pays non renseigné") +
-      " · " + (member.gender || "");
-
-    const bio = document.createElement('p');
-    bio.textContent = member.bio || "Aucune biographie.";
-
-    
-card.appendChild(name);
-card.appendChild(info);
-card.appendChild(bio);
-
-const chatButton = document.createElement('button');
-chatButton.textContent = 'Discuter 💬';
-
-chatButton.onclick = () => ouvrirConversation(member.id);
-
-card.appendChild(chatButton);
-container.appendChild(card);
   
+data.forEach(member => {
+  const card = document.createElement('div');
+  card.className = 'message';
+
+  const name = document.createElement('h3');
+  name.textContent = member.username;
+
+  const info = document.createElement('p');
+  info.textContent =
+    (member.age ? member.age + " ans · " : "") +
+    (member.country || "Pays non renseigné") +
+    " · " + (member.gender || "");
+
+  const bio = document.createElement('p');
+  bio.textContent = member.bio || "Aucune biographie.";
+
+  card.appendChild(name);
+  card.appendChild(info);
+  card.appendChild(bio);
+
+  const chatButton = document.createElement('button');
+  chatButton.textContent = 'Discuter 💬';
+  chatButton.onclick = () => ouvrirConversation(member.id);
+
+  card.appendChild(chatButton);
+  container.appendChild(card);
+  });
+}
+
+// Navigation entre les pages
 function showPage(id, button) {
-  document.querySelectorAll('.page').forEach(p =>
-    p.classList.remove('active')
-  );
+  const page = document.getElementById(id);
 
-  document.getElementById(id).classList.add('active');
+  if (!page) {
+    console.error("Page introuvable :", id);
+    return;
+  }
 
-  document.querySelectorAll('nav button').forEach(b =>
-    b.classList.remove('active')
-  );
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  page.classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+  });
 
   if (button) button.classList.add('active');
 
   window.scrollTo(0, 0);
+
+  if (id === 'community') {
+    chargerMembres();
+  }
+}
+
+// Vérification de la connexion
+async function verifierConnexion() {
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (!error && data.session) {
+    afficherUtilisateur(data.session.user);
+  }
+}
+
+verifierConnexion();
+  
   }  
 async function verifierConnexion() {
   const { data, error } = await supabaseClient.auth.getSession();
