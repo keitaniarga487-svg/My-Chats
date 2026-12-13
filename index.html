@@ -441,7 +441,9 @@ function showPage(id, button) {
   );
 
   if (button) button.classList.add('active');
-
+if (id === 'community') {
+  chargerMembres();
+  }
   window.scrollTo(0, 0);
 }
 
