@@ -324,6 +324,24 @@
 ‎}
 ‎
 ‎</style>
+‎
+‎<style id="my-chats-mobile-navigation-fix">
+‎@media screen and (max-width:700px){
+‎html,body{width:100%!important;min-width:0!important;overflow-x:hidden!important}
+‎body{padding-bottom:92px!important}
+‎.top-nav{display:none!important}
+‎main{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;padding:16px 12px 28px!important}
+‎.app-layout{display:block!important;width:100%!important;min-width:0!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+‎.side-menu,.right-rail{display:none!important}
+‎.app-content{display:block!important;width:100%!important;min-width:0!important}
+‎.page,.page.active{width:100%!important;min-width:0!important}
+‎.panel,.post-card,.intro,.social-composer{max-width:100%!important;min-width:0!important}
+‎.mobile-bottom-nav{position:fixed!important;top:auto!important;right:0!important;bottom:0!important;left:0!important;z-index:9999!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-around!important;width:100%!important;min-height:66px!important;margin:0!important;padding:7px 3px calc(7px + env(safe-area-inset-bottom))!important;overflow:hidden!important;flex-wrap:nowrap!important;background:rgba(255,255,255,.98)!important;border-top:1px solid #dfe7f0!important;box-shadow:0 -5px 20px rgba(20,70,120,.10)!important}
+‎.mobile-bottom-nav button{position:static!important;display:flex!important;flex:1 1 0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:48px!important;margin:0 1px!important;padding:5px 1px!important;white-space:nowrap!important;background:transparent!important;box-shadow:none!important;font-size:10px!important;line-height:1.2!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation}
+‎.mobile-bottom-nav button span{display:block!important;font-size:19px!important;line-height:1.2!important}
+‎}
+‎</style>
+‎
 ‎</head>
 ‎
 ‎<body>
@@ -347,7 +365,7 @@
 ‎<aside class="side-menu" aria-label="Menu personnel">
 ‎  <button class="active" data-page="home" onclick="showPage('home',this)">⌂ Accueil</button>
 ‎  <button data-page="community" onclick="showPage('community',this)">◎ Communauté</button>
-‎  <button data-page="community" onclick="showPage('community',this);document.getElementById('privateChat').scrollIntoView({behavior:'smooth'})">💬 Discussions</button>
+‎  <button data-page="community" onclick="ouvrirEspaceChats(this)">💬 Discussions</button>
 ‎  <button data-page="characters" onclick="showPage('characters',this)">✦ Personnages IA</button>
 ‎  <button data-page="relations" onclick="showPage('relations',this)">♡ Relations</button>
 ‎  <button data-page="profile" onclick="showPage('profile',this)">◉ Mon profil</button>
@@ -425,6 +443,7 @@
 ‎    <button type="button" class="secondary-btn" onclick="motDePasseOublie()">Mot de passe oublié ?</button>
 ‎  </div>
 ‎
+‎  ‎
 ‎  <!-- INSCRIPTION PAR TELEPHONE -->
 ‎  <div id="phoneAuth" class="hidden">
 ‎    <h4>Compte par téléphone 📱</h4>
@@ -440,7 +459,7 @@
 ‎
 ‎    <input id="phoneBirthDate" type="date">
 ‎
-‎    <input id="phoneCountry" type="text"
+‎<input id="phoneCountry" type="text"
 ‎      placeholder="Pays">
 ‎
 ‎    <select id="phoneGender">
@@ -505,7 +524,7 @@
 ‎    </div>
 ‎  </div>
 ‎
-‎‎<div class="panel hidden" id="privateChat">
+‎<div class="panel hidden" id="privateChat">
 ‎  <h3 id="chatTitle">Conversation privée</h3>
 ‎
 ‎  <div id="privateMessages">
@@ -528,8 +547,7 @@
 ‎
 ‎<section id="characters" class="page">
 ‎  <h2>Nos personnages IA 💙</h2>
-‎  <p>Choisis ton personnage 
-‎et découvre son histoire.</p>
+‎  <p>Choisis ton personnage et découvre son histoire.</p>
 ‎
 ‎  <div class="cards">
 ‎
@@ -716,7 +734,7 @@
 ‎<nav class="mobile-bottom-nav" aria-label="Navigation mobile">
 ‎  <button class="active" data-page="home" onclick="showPage('home',this)"><span>⌂</span>Accueil</button>
 ‎  <button data-page="community" onclick="showPage('community',this)"><span>◎</span>Communauté</button>
-‎  <button data-page="community" onclick="showPage('community',this);document.getElementById('privateChat').scrollIntoView({behavior:'smooth'})"><span>💬</span>Chats</button>
+‎  <button data-page="community" onclick="ouvrirEspaceChats(this)"><span>💬</span>Chats</button>
 ‎  <button data-page="relations" onclick="showPage('relations',this)"><span>♡</span>Relations</button>
 ‎  <button data-page="profile" onclick="showPage('profile',this)"><span>◉</span>Profil</button>
 ‎  <button data-page="settings" onclick="showPage('settings',this)"><span>⚙</span>Réglages</button>
@@ -729,8 +747,7 @@
 ‎</footer>
 ‎
 ‎<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-‎
-‎<script>
+‎‎<script>
 ‎const SUPABASE_URL = "https://dncfwitqufzkagtkgxmd.supabase.co";
 ‎const SUPABASE_ANON_KEY = "sb_publishable_mtUMCiYMqscB7_-HUrJw5g_pf63oxRN";
 ‎
@@ -752,7 +769,7 @@
 ‎};
 ‎
 ‎function openCharacter(name) {
-‎‎selectedCharacter = name;
+‎  selectedCharacter = name;
 ‎
 ‎  document.getElementById('characterChat').classList.remove('hidden');
 ‎
@@ -1030,7 +1047,8 @@
 ‎
 ‎
 ‎async function verifyPhone() {
-‎  const phone = document.getElementById('phoneNumber').value.trim();
+‎  const phone =
+‎‎document.getElementById('phoneNumber').value.trim();
 ‎  const token = document.getElementById('phoneOTP').value.trim();
 ‎  const msg = document.getElementById('authMessage');
 ‎
@@ -1171,7 +1189,7 @@
 ‎
 ‎  
 ‎async function loginUser() {
-‎‎const email = document.getElementById('authEmail').value.trim();
+‎  const email = document.getElementById('authEmail').value.trim();
 ‎  const password = document.getElementById('authPassword').value;
 ‎  const msg = document.getElementById('authMessage');
 ‎
@@ -1663,7 +1681,8 @@
 ‎    card.append(comments);
 ‎    commentToggle.onclick = async () => {
 ‎      comments.classList.toggle('hidden');
-‎      if (!comments.classList.contains('hidden')) await chargerCommentaires(post.id, commentList);
+‎      if (!
+  ‎comments.classList.contains('hidden')) await chargerCommentaires(post.id, commentList);
 ‎    };
 ‎    card.id = 'post-' + post.id;
 ‎    feed.append(card);
@@ -1672,7 +1691,8 @@
 ‎}
 ‎
 ‎async function chargerEtatJaime(postId, button) {
-‎‎const { data: auth } = await supabaseClient.auth.getUser();
+‎
+‎const { data: auth } = await supabaseClient.auth.getUser();
 ‎  const { data, error } = await supabaseClient.from('post_likes')
 ‎    .select('user_id').eq('post_id',postId);
 ‎  if (error) return;
@@ -1776,6 +1796,62 @@
 ‎    if (feed) feedMessage(feed, 'Connecte-toi pour voir les publications de la communauté.');
 ‎  }
 ‎});
+‎</script>
+‎
+‎
+‎<script id="my-chats-mobile-chat-navigation">
+‎function ouvrirEspaceChats(button){
+‎  showPage('community', button);
+‎  window.setTimeout(function(){
+‎    const zone = document.getElementById('privateChat');
+‎    if(zone) zone.scrollIntoView({behavior:'smooth', block:'start'});
+‎  }, 180);
+‎}
+‎</script>
+‎
+‎
+‎<script id="my-chats-navigation-robust-fix">
+‎(function () {
+‎  function ouvrirPageMyChats(id, bouton) {
+‎    var cible = document.getElementById(id);
+‎    if (!cible) {
+‎      console.error('Rubrique My Chats introuvable :', id);
+‎      return false;
+‎    }
+‎    document.querySelectorAll('.page').forEach(function (page) {
+‎      page.classList.remove('active');
+‎      page.style.display = 'none';
+‎    });
+‎    cible.classList.add('active');
+‎    cible.style.display = 'block';
+‎    document.querySelectorAll('[data-page]').forEach(function (item) {
+‎      item.classList.toggle('active', item.getAttribute('data-page') === id);
+‎      if (item.tagName === 'BUTTON') item.setAttribute('aria-current', item.getAttribute('data-page') === id ? 'page' : 'false');
+‎    });
+‎    if (id === 'community' && typeof window.chargerMembres === 'function') window.chargerMembres();
+‎    if (id === 'home' && typeof window.chargerFil === 'function') window.chargerFil();
+‎    window.scrollTo(0, 0);
+‎    return true;
+‎  }
+‎
+‎  window.showPage = function (id, bouton) {
+‎    return ouvrirPageMyChats(id, bouton);
+‎  };
+‎
+‎  document.addEventListener('click', function (event) {
+‎    var bouton = event.target.closest('button[data-page]');
+‎    if (!bouton) return;
+‎    event.preventDefault();
+‎    var id = bouton.getAttribute('data-page');
+‎    if (bouton.getAttribute('onclick') && bouton.getAttribute('onclick').indexOf('ouvrirEspaceChats') !== -1) {
+‎      ouvrirPageMyChats('community', bouton);
+‎      var zone = document.getElementById('privateChat');
+‎      if (zone) zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
+‎      return;
+‎    }
+‎    ouvrirPageMyChats(id, bouton);
+‎  }, true);
+‎})();
 ‎</script>
 ‎
 ‎</body>
