@@ -170,7 +170,7 @@
 ‎.hidden { display: none !important; }
 ‎
 ‎/* MY CHATS — espace personnel et navigation mobile */
-‎:root { --navy:#123e70; --soft:#f5f9ff; --shadow:0 8px 24px rgba(20,70,120,.09); }
+‎‎:root { --navy:#123e70; --soft:#f5f9ff; --shadow:0 8px 24px rgba(20,70,120,.09); }
 ‎body { background:var(--soft); }
 ‎header { padding:22px 14px; }
 ‎nav { justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; padding:10px; }
@@ -281,7 +281,7 @@
 ‎  --line:#dce7f2;
 ‎  --shadow:0 10px 30px rgba(16,71,127,.075);
 ‎}
-‎body{background:linear-gradient(180deg,#eaf3fc 0,#f5f8fc 260px);}
+‎‎body{background:linear-gradient(180deg,#eaf3fc 0,#f5f8fc 260px);}
 ‎header{position:relative;isolation:isolate;overflow:hidden;}
 ‎header:after{content:"";position:absolute;z-index:-1;width:290px;height:290px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:5%;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.045),0 0 0 70px rgba(255,255,255,.035);}
 ‎.top-nav{box-shadow:0 5px 18px rgba(16,71,127,.06);}
@@ -341,8 +341,7 @@
 ‎.mobile-bottom-nav button span{display:block!important;font-size:19px!important;line-height:1.2!important}
 ‎}
 ‎</style>
-‎
-‎</head>
+‎‎</head>
 ‎
 ‎<body>
 ‎
@@ -431,8 +430,7 @@
 ‎
 ‎    <input id="authCountry" type="text"
 ‎      placeholder="Pays">
-‎
-‎    <select id="authGender">
+‎‎<select id="authGender">
 ‎      <option value="">Choisir ton genre</option>
 ‎      <option value="Homme">Homme</option>
 ‎      <option value="Femme">Femme</option>
@@ -443,7 +441,7 @@
 ‎    <button type="button" class="secondary-btn" onclick="motDePasseOublie()">Mot de passe oublié ?</button>
 ‎  </div>
 ‎
-‎  ‎
+‎  
 ‎  <!-- INSCRIPTION PAR TELEPHONE -->
 ‎  <div id="phoneAuth" class="hidden">
 ‎    <h4>Compte par téléphone 📱</h4>
@@ -635,7 +633,9 @@
 ‎      <button class="secondary-btn" onclick="showProfileTab('security',this)">🔐 Sécurité du compte</button>
 ‎      <button class="secondary-btn" onclick="showProfileTab('privacy',this)">🛡️ Confidentialité</button>
 ‎      <button class="secondary-btn" onclick="showProfileTab('account',this)">📋 Mon compte</button>
-‎    </div>
+‎    
+‎‎
+‎</div>
 ‎  </div>
 ‎
 ‎  <div id="profileTab-personal" class="profile-tab active panel">
@@ -747,8 +747,9 @@
 ‎</footer>
 ‎
 ‎<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-‎‎<script>
-‎const SUPABASE_URL = "https://dncfwitqufzkagtkgxmd.supabase.co";
+‎<script>
+‎const SUPABASE_URL =
+‎‎const SUPABASE_URL = "https://dncfwitqufzkagtkgxmd.supabase.co";
 ‎const SUPABASE_ANON_KEY = "sb_publishable_mtUMCiYMqscB7_-HUrJw5g_pf63oxRN";
 ‎
 ‎const supabaseClient = supabase.createClient(
@@ -919,7 +920,7 @@
 ‎}
 ‎
 ‎async function motDePasseOublie() {
-‎  const email = document.getElementById('authEmail').value.trim();
+‎‎const email = document.getElementById('authEmail').value.trim();
 ‎  const msg = document.getElementById('authMessage');
 ‎  if (!email) { msg.textContent = "Entre ton adresse e-mail pour recevoir le lien."; return; }
 ‎  msg.textContent = 'Envoi du lien...';
@@ -1048,7 +1049,7 @@
 ‎
 ‎async function verifyPhone() {
 ‎  const phone =
-‎‎document.getElementById('phoneNumber').value.trim();
+‎document.getElementById('phoneNumber').value.trim();
 ‎  const token = document.getElementById('phoneOTP').value.trim();
 ‎  const msg = document.getElementById('authMessage');
 ‎
@@ -1095,7 +1096,7 @@
 ‎  }
 ‎
 ‎  afficherUtilisateur(data.user);
-‎  msg.textContent = "Connexion réussie !";
+‎‎msg.textContent = "Connexion réussie !";
 ‎  }
 ‎  
 ‎async function registerUser() {
@@ -1487,8 +1488,7 @@
 ‎// FIL D'ACTUALITÉ — nécessite la migration SQL fournie avec ce fichier.
 ‎const POST_MEDIA_BUCKET = 'post-media';
 ‎const MAX_POST_MEDIA_BYTES = 20 * 1024 * 1024;
-‎
-‎document.getElementById('postMedia')?.addEventListener('change', function () {
+‎‎document.getElementById('postMedia')?.addEventListener('change', function () {
 ‎  const file = this.files && this.files[0];
 ‎  const label = document.getElementById('postMediaName');
 ‎  if (!file) { label.textContent = 'Aucun fichier sélectionné'; return; }
@@ -1682,7 +1682,7 @@
 ‎    commentToggle.onclick = async () => {
 ‎      comments.classList.toggle('hidden');
 ‎      if (!
-  ‎comments.classList.contains('hidden')) await chargerCommentaires(post.id, commentList);
+‎  comments.classList.contains('hidden')) await chargerCommentaires(post.id, commentList);
 ‎    };
 ‎    card.id = 'post-' + post.id;
 ‎    feed.append(card);
@@ -1797,9 +1797,7 @@
 ‎  }
 ‎});
 ‎</script>
-‎
-‎
-‎<script id="my-chats-mobile-chat-navigation">
+‎‎<script id="my-chats-mobile-chat-navigation">
 ‎function ouvrirEspaceChats(button){
 ‎  showPage('community', button);
 ‎  window.setTimeout(function(){
