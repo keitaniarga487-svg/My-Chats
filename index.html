@@ -168,9 +168,9 @@
 ‎}
 ‎
 ‎.hidden { display: none !important; }
-‎
+‎‎
 ‎/* MY CHATS — espace personnel et navigation mobile */
-‎‎:root { --navy:#123e70; --soft:#f5f9ff; --shadow:0 8px 24px rgba(20,70,120,.09); }
+‎:root { --navy:#123e70; --soft:#f5f9ff; --shadow:0 8px 24px rgba(20,70,120,.09); }
 ‎body { background:var(--soft); }
 ‎header { padding:22px 14px; }
 ‎nav { justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; padding:10px; }
@@ -274,14 +274,14 @@
 ‎.feed-heading{margin-top:18px}
 ‎}
 ‎@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-‎
+‎‎
 ‎/* Finition visuelle — réseau social My Chats */
 ‎:root{
 ‎  --background:#eef4fb;
 ‎  --line:#dce7f2;
 ‎  --shadow:0 10px 30px rgba(16,71,127,.075);
 ‎}
-‎‎body{background:linear-gradient(180deg,#eaf3fc 0,#f5f8fc 260px);}
+‎body{background:linear-gradient(180deg,#eaf3fc 0,#f5f8fc 260px);}
 ‎header{position:relative;isolation:isolate;overflow:hidden;}
 ‎header:after{content:"";position:absolute;z-index:-1;width:290px;height:290px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:5%;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.045),0 0 0 70px rgba(255,255,255,.035);}
 ‎.top-nav{box-shadow:0 5px 18px rgba(16,71,127,.06);}
@@ -341,12 +341,12 @@
 ‎.mobile-bottom-nav button span{display:block!important;font-size:19px!important;line-height:1.2!important}
 ‎}
 ‎</style>
-‎‎</head>
+‎</head>
 ‎
 ‎<body>
 ‎
 ‎<header>
-‎  <h1>💙 My Chats</h1>
+‎‎       <h1>💙 My Chats</h1>
 ‎  <p>Connecte-toi, partage et fais de nouvelles rencontres.</p>
 ‎</header>
 ‎
@@ -430,7 +430,7 @@
 ‎
 ‎    <input id="authCountry" type="text"
 ‎      placeholder="Pays">
-‎‎<select id="authGender">
+‎<select id="authGender">
 ‎      <option value="">Choisir ton genre</option>
 ‎      <option value="Homme">Homme</option>
 ‎      <option value="Femme">Femme</option>
@@ -508,9 +508,7 @@
 ‎  </div>
 ‎</details>
 ‎</section>
-‎
-‎
-‎<section id="community" class="page">
+‎‎<section id="community" class="page">
 ‎  <h2>Communauté 💬</h2>
 ‎
 ‎  <div class="panel">
@@ -634,7 +632,7 @@
 ‎      <button class="secondary-btn" onclick="showProfileTab('privacy',this)">🛡️ Confidentialité</button>
 ‎      <button class="secondary-btn" onclick="showProfileTab('account',this)">📋 Mon compte</button>
 ‎    
-‎‎
+‎
 ‎</div>
 ‎  </div>
 ‎
@@ -712,7 +710,7 @@
 ‎    <p>My Chats est un espace de discussion, de découverte et d'histoires interactives.</p>
 ‎    <p class="small">Version communautaire en évolution · 2026</p>
 ‎  </div>
-‎</section>
+‎‎</section>
 ‎</div>
 ‎<aside class="right-rail" aria-label="Raccourcis My Chats">
 ‎  <div class="panel rail-card">
@@ -748,8 +746,7 @@
 ‎
 ‎<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 ‎<script>
-‎const SUPABASE_URL =
-‎‎const SUPABASE_URL = "https://dncfwitqufzkagtkgxmd.supabase.co";
+‎const SUPABASE_URL = "https://dncfwitqufzkagtkgxmd.supabase.co";
 ‎const SUPABASE_ANON_KEY = "sb_publishable_mtUMCiYMqscB7_-HUrJw5g_pf63oxRN";
 ‎
 ‎const supabaseClient = supabase.createClient(
@@ -920,18 +917,17 @@
 ‎}
 ‎
 ‎async function motDePasseOublie() {
-‎‎const email = document.getElementById('authEmail').value.trim();
+‎const email = document.getElementById('authEmail').value.trim();
 ‎  const msg = document.getElementById('authMessage');
 ‎  if (!email) { msg.textContent = "Entre ton adresse e-mail pour recevoir le lien."; return; }
 ‎  msg.textContent = 'Envoi du lien...';
 ‎  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-‎    redirectTo: 'https://keitaniarga487-svg.github.io/Secret-Desire/'
+‎    redirectTo: 'https://keitaniarga487-svg.github.io/My-Chats/'
 ‎  });
 ‎  msg.textContent = error ? 'Erreur : ' + error.message :
 ‎    'Si cette adresse correspond à un compte, un lien vient d’être envoyé. Vérifie aussi les courriers indésirables.';
 ‎}
-‎
-‎async function changerMotDePasse() {
+‎‎async function changerMotDePasse() {
 ‎  const password = document.getElementById('newPassword').value;
 ‎  const confirm = document.getElementById('confirmNewPassword').value;
 ‎  const msg = document.getElementById('passwordMessage');
@@ -1075,7 +1071,8 @@
 ‎
 ‎
 ‎async function loginPhone() {
-‎  const phone = document.getElementById('phoneLogin').value.trim();
+‎  const phone =
+‎‎document.getElementById('phoneLogin').value.trim();
 ‎  const password = document.getElementById('phoneLoginPassword').value;
 ‎  const msg = document.getElementById('authMessage');
 ‎
@@ -1096,7 +1093,7 @@
 ‎  }
 ‎
 ‎  afficherUtilisateur(data.user);
-‎‎msg.textContent = "Connexion réussie !";
+‎msg.textContent = "Connexion réussie !";
 ‎  }
 ‎  
 ‎async function registerUser() {
@@ -1162,7 +1159,7 @@
 ‎  email,
 ‎  password,
 ‎  options: {
-‎    emailRedirectTo: "https://keitaniarga487-svg.github.io/Secret-Desire/",
+‎    emailRedirectTo: "https://keitaniarga487-svg.github.io/My-Chats/",
 ‎    data: {
 ‎      username: username,
 ‎      birth_date: birthDate,
@@ -1171,8 +1168,7 @@
 ‎    }
 ‎  }
 ‎});
-‎
-‎if (error) {
+‎‎if (error) {
 ‎  msg.textContent = "Erreur : " + error.message;
 ‎  return;
 ‎  }
@@ -1484,11 +1480,10 @@
 ‎  container.scrollTop = container.scrollHeight;
 ‎  }
 ‎  
-‎
-‎// FIL D'ACTUALITÉ — nécessite la migration SQL fournie avec ce fichier.
+‎‎// FIL D'ACTUALITÉ — nécessite la migration SQL fournie avec ce fichier.
 ‎const POST_MEDIA_BUCKET = 'post-media';
 ‎const MAX_POST_MEDIA_BYTES = 20 * 1024 * 1024;
-‎‎document.getElementById('postMedia')?.addEventListener('change', function () {
+‎document.getElementById('postMedia')?.addEventListener('change', function () {
 ‎  const file = this.files && this.files[0];
 ‎  const label = document.getElementById('postMediaName');
 ‎  if (!file) { label.textContent = 'Aucun fichier sélectionné'; return; }
@@ -1703,7 +1698,7 @@
 ‎
 ‎async function basculerJaime(postId, button) {
 ‎  const { data: auth } = await supabaseClient.auth.getUser();
-‎  if (!auth.user) { alert('Connecte-toi pour réagir.'); return; }
+‎‎   if (!auth.user) { alert('Connecte-toi pour réagir.'); return; }
 ‎  const { data: existing } = await supabaseClient.from('post_likes')
 ‎    .select('post_id').eq('post_id',postId).eq('user_id',auth.user.id).maybeSingle();
 ‎  let result;
@@ -1768,7 +1763,7 @@
 ‎}
 ‎
 ‎// Vérification de la connexion
-‎async function verifierConnexion() {
+‎‎async function verifierConnexion() {
 ‎  const { data, error } =
 ‎    await supabaseClient.auth.getSession();
 ‎
@@ -1797,7 +1792,7 @@
 ‎  }
 ‎});
 ‎</script>
-‎‎<script id="my-chats-mobile-chat-navigation">
+‎<script id="my-chats-mobile-chat-navigation">
 ‎function ouvrirEspaceChats(button){
 ‎  showPage('community', button);
 ‎  window.setTimeout(function(){
